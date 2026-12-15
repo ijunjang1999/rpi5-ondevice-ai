@@ -103,6 +103,17 @@
   .cmpt td { font-size: 18px; padding: 4px 8px; } .cmpt th { font-size: 15px; padding: 0 8px 5px; }
   .stack { display: flex; flex-direction: column; gap: 14px; }
 
+  /* demo slide */
+  .demo { display: grid; grid-template-columns: 1fr 360px; gap: 26px; align-items: start; }
+  .vids figure.pl { position: relative; }
+  .vids figure.pl video { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+  .vids figure.pl video.on { opacity: 1; }
+  .vids figure { margin: 0; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 16/9; }
+  .vids video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .phone img { width: 100%; border-radius: 22px; display: block; box-shadow: 0 4px 18px rgba(0,0,0,.15); }
+  .cap { font-size: 18px; line-height: 1.55; color: var(--ink); margin-top: 10px; }
+
   /* speaker notes */
   #notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 42vh; overflow: auto; background: rgba(18,21,27,.94); color: #f1f3f7;
            font: 20px/1.7 var(--font); padding: 18px 28px 56px; display: none; word-break: keep-all; }
@@ -144,7 +155,24 @@
     <div class="box"><div class="ic">⏱️</div><b>등록된 사람</b><span>연구시간 자동 기록</span></div>
   </div>
   <p class="lead">영상은 서버로 보내지 않고 기기 안에서 처리 (밖으로 나가는 건 알림 사진 1장)</p>
-  <div class="foot"><span>Raspberry Pi 5 · USB 웹캠 640×480</span><span>2 / 6</span></div>
+  <div class="foot"><span>Raspberry Pi 5 · USB 웹캠 640×480</span><span>2 / 7</span></div>
+</section>
+
+<!-- 2b -->
+<section class="slide" data-note="실제로 돌려 본 모습입니다. 왼쪽은 라즈베리파이 7인치 화면을 찍은 영상입니다. 카메라 앞에 앉으면 얼굴에 초록 상자와 함께 장이준이라는 이름과 닮은 정도가 뜨고, 아래 줄에는 각 모델이 이번 프레임에서 실제로 걸린 시간이 나옵니다. 오른쪽은 그때 제 폰에 온 텔레그램 알림입니다. 제가 앉으면 연구 시작이 기록되고, 얼굴이 안 보이는 사람이 잡히면 사진과 함께 경고가 옵니다.">
+  <div class="kicker">1 · 시연</div>
+  <h2 style="margin-bottom:18px">Pi 화면에서 <span class="hl">누군지 판단</span> → 폰으로 알림</h2>
+  <div class="demo">
+    <div class="vids">
+      <figure class="pl"><video class="on" src="media/demo1.mp4" autoplay muted playsinline></video><video src="media/demo2.mp4" muted playsinline></video></figure>
+      <p class="cap">Pi 7인치 화면 · 얼굴에 <b>이름 + 닮은 정도</b> · 아래 줄 = 모델별 <b>실측 시간</b></p>
+    </div>
+    <div class="phone">
+      <img src="media/notify.jpg" alt="텔레그램 알림">
+      <p class="cap">🟢 내가 앉으면 <b>연구 시작</b> 기록<br>⚠️ 얼굴 없이 사람만 보이면 <b>사진과 경고</b></p>
+    </div>
+  </div>
+  <div class="foot"><span>Raspberry Pi 5 + 7인치 화면 + USB 웹캠 · 텔레그램 봇</span><span>3 / 7</span></div>
 </section>
 
 <!-- 3 -->
@@ -169,7 +197,7 @@
     <span class="pill"><b>⑤ 누구인지 비교</b> <span style="color:var(--sub)">(NN 아님 · 단순 계산)</span><br>등록 사진의 128개 숫자와 <b>코사인 유사도</b> → 0.363 이상이면 같은 사람</span>
   </div>
   <p class="note3" style="margin-top:14px">②③④ 모두 <b>사전학습 모델</b> · 얼굴 "학습" 없음: 사진 → 128개 숫자로 바꿔 저장만 (등록 약 0.3초)</p>
-  <div class="foot"><span>실제 등록: 증명사진 ↔ 헤드셋 웹캠 화면 유사도 0.616 → 같은 사람으로 판정</span><span>3 / 6</span></div>
+  <div class="foot"><span>실제 등록: 증명사진 ↔ 헤드셋 웹캠 화면 유사도 0.616 → 같은 사람으로 판정</span><span>4 / 7</span></div>
 </section>
 
 <!-- 4 -->
@@ -187,7 +215,7 @@
     <span class="f">Conv 1층 MAC</span><span><code>H<sub>out</sub> × W<sub>out</sub> × C<sub>out</sub> × K × K × C<sub>in</sub></code></span>
     <span class="f">예) SSD 첫 층</span><span class="ex"><code>150 × 150 × 24 × 3 × 3 × 3</code> = 14.6 M → 모든 Conv/FC 층 합 = 728 M</span>
   </div>
-  <div class="foot"><span>가중치 · MAC = 모델 파일의 Conv/FC 층에서 직접 계산 (활성화 · 후처리 연산 제외)</span><span>4 / 6</span></div>
+  <div class="foot"><span>가중치 · MAC = 모델 파일의 Conv/FC 층에서 직접 계산 (활성화 · 후처리 연산 제외)</span><span>5 / 7</span></div>
 </section>
 
 <!-- 5 -->
@@ -209,7 +237,7 @@
     <div class="track"><div class="fill r" style="width:19%"></div></div><div class="v">6.8 ms</div>
   </div>
   <p class="quote" style="margin-top:20px">YuNet: 예상 6.7 ms → 실제 36.6 ms (<span class="warmc">5.5배 느림</span>)</p>
-  <div class="foot"><span>예상 시간 = MAC ÷ 38.7 GMAC/s</span><span>5 / 6</span></div>
+  <div class="foot"><span>예상 시간 = MAC ÷ 38.7 GMAC/s</span><span>6 / 7</span></div>
 </section>
 
 <!-- 6 -->
@@ -243,7 +271,7 @@
     </div>
   </div>
   <p class="quote" style="margin-top:12px">엣지 속도 = 계산 횟수 + <span class="hl">옮기는 데이터 양</span> + <span class="hl">숫자 형식</span></p>
-  <div class="foot"><span>github.com/ijunjang1999/rpi5-ondevice-ai</span><span>6 / 6 · 감사합니다</span></div>
+  <div class="foot"><span>github.com/ijunjang1999/rpi5-ondevice-ai</span><span>7 / 7 · 감사합니다</span></div>
 </section>
 
 </div>
@@ -280,6 +308,14 @@
   document.getElementById('fs').onclick = toggleFs;
   document.getElementById('stage').addEventListener('click', e => show(e.clientX < innerWidth / 3 ? i - 1 : i + 1));
   addEventListener('resize', fit);
+  // demo player: play the clips in turn, forever
+  document.querySelectorAll('figure.pl').forEach(fig => {
+    const vids = [...fig.querySelectorAll('video')];
+    vids.forEach((v, k) => v.addEventListener('ended', () => {
+      const n = vids[(k + 1) % vids.length];
+      v.classList.remove('on'); n.classList.add('on'); n.currentTime = 0; n.play();
+    }));
+  });
   fit(); show((parseInt(location.hash.slice(1)) || 1) - 1);
 </script>
 </body>

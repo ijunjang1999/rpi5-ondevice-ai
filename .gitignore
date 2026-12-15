@@ -20,3 +20,6 @@ models/
 
 # 메일 제출용 (학번 포함, 공개 저장소에 올리지 않음)
 제출/
+
+# demo media (face video) - embedded only in the 제출/ copy
+docs/media/
