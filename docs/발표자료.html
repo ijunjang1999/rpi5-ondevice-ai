@@ -148,7 +148,7 @@
 </section>
 
 <!-- 3 -->
-<section class="slide" data-note="이걸 위해 역할이 다른 신경망 세 개를 이어 붙였습니다. 맨 앞은 신경망이 아닌 간단한 움직임 감지로, 화면이 변할 때만 카메라 화면을 300 곱하기 300으로 줄여 SSD-MobileNet에 넘깁니다. SSD는 화면에서 사람을 찾고, 사람이나 움직임이 있으면 원래 크기 화면을 YuNet에 넘깁니다. YuNet은 얼굴 위치와 눈, 코, 입 다섯 점을 찾고, 이 다섯 점으로 얼굴을 똑바로 세워 112 곱하기 112로 잘라 SFace에 넘깁니다. SFace도 가중치 967만 개짜리 신경망으로, 얼굴을 숫자 128개로 바꿉니다. 마지막으로 이 숫자들을 등록해 둔 사진의 숫자와 비교하는데, 이 비교는 신경망이 아니라 단순한 계산입니다. 세 모델 모두 공개된 사전학습 모델이라 따로 학습은 하지 않았고, 얼굴 등록은 사진을 벡터로 바꿔 저장하는 것뿐이라 0.3초 정도면 끝납니다.">
+<section class="slide" data-note="이걸 위해 역할이 다른 신경망 세 개를 이어 붙였습니다. 맨 앞은 신경망이 아닌 간단한 움직임 감지로, 화면이 변할 때만 카메라 화면을 300 곱하기 300으로 줄여 SSD-MobileNet에 넘깁니다. SSD는 화면에서 사람을 찾고, 사람이나 움직임이 있으면 원래 크기 화면을 YuNet에 넘깁니다. YuNet은 얼굴 위치와 눈, 코, 입 다섯 점을 찾고, 이 다섯 점으로 얼굴을 똑바로 세워 112 곱하기 112로 잘라 SFace에 넘깁니다. 화면에 여러 명이 있으면 한 명씩 따로 잘라서 SFace를 사람 수만큼 돌립니다. SFace도 가중치 967만 개짜리 신경망으로, 얼굴을 숫자 128개로 바꿉니다. 마지막으로 이 숫자들을 등록해 둔 사진의 숫자와 비교하는데, 이 비교는 신경망이 아니라 단순한 계산입니다. 세 모델 모두 공개된 사전학습 모델이라 따로 학습은 하지 않았고, 얼굴 등록은 사진을 벡터로 바꿔 저장하는 것뿐이라 0.3초 정도면 끝납니다.">
   <div class="kicker">2 · 어떤 신경망을 연결했나</div>
   <h2>역할이 다른 <span class="hl">NN 3개를 직렬 연결</span></h2>
   <div class="chain">
@@ -160,7 +160,7 @@
     <div class="a"><span class="ar">→</span><small><b>사람·움직임<br>있으면</b> 카메라<br>화면 (640×480<br>그대로)</small></div>
     <div class="nn"><span class="no">③  NN</span><span class="role">얼굴 찾기</span><span class="name">YuNet</span>
       <span class="io">입력 <b>640×480 전체 화면</b><br>출력 <b>얼굴 상자 + 눈·코·입 5점</b><br>FP32</span></div>
-    <div class="a"><span class="ar">→</span><small><b>얼굴마다</b><br>5점으로 똑바로<br>세워 112×112로<br>자른 얼굴</small></div>
+    <div class="a"><span class="ar">→</span><small>5점으로 똑바로<br>세워 112×112로<br>자른 얼굴<br><b>(여러 명이면<br>한 명씩 따로)</b></small></div>
     <div class="nn"><span class="no">④  NN</span><span class="role">얼굴 → 숫자</span><span class="name">SFace</span>
       <span class="io">입력 <b>정렬된 얼굴 112×112</b><br>출력 <b>숫자 128개 (특징 벡터)</b><br>FP32 · 가중치 967만 개</span></div>
   </div>
