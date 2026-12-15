@@ -47,11 +47,11 @@
   .nn .no { font-size: 15px; font-weight: 800; color: var(--sub); }
   .nn .role { font-size: 22px; font-weight: 800; margin: 2px 0 2px; }
   .nn .name { font-size: 18px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
-  .nn .io { font-size: 15px; line-height: 1.5; color: var(--sub); }
+  .nn .io { font-size: 16px; line-height: 1.5; color: var(--ink); }
   .nn .io b { color: var(--ink); font-weight: 700; }
   .chain .a { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--sub); }
   .chain .a .ar { font-size: 30px; line-height: 1; color: var(--accent); }
-  .chain .a small { font-size: 13.5px; line-height: 1.35; text-align: center; margin-top: 4px; }
+  .chain .a small { font-size: 14px; line-height: 1.35; text-align: center; margin-top: 4px; color: var(--ink); }
   .chain .a small b { color: var(--ink); }
   .out { margin-top: 18px; display: flex; align-items: center; gap: 14px; font-size: 19px; }
   .out .pill { border: 2px dashed var(--line); border-radius: 12px; padding: 10px 16px; }
@@ -153,23 +153,22 @@
   <h2>역할이 다른 <span class="hl">NN 3개를 직렬 연결</span></h2>
   <div class="chain">
     <div class="nn gate"><span class="no">①  (NN 아님)</span><span class="role">움직임 감지</span><span class="name">MOG2 배경 차분</span>
-      <span class="io">입력 <b>160×120 흑백</b><br>출력 <b>움직임 여부</b><br>→ 있을 때만 ②~④ 실행</span></div>
+      <span class="io">입력 <b>160×120 흑백</b><br>출력 <b>움직임 여부</b></span></div>
     <div class="a"><span class="ar">→</span><small><b>움직임 있으면</b><br>카메라 화면<br>(300×300로 축소)</small></div>
     <div class="nn"><span class="no">②  NN</span><span class="role">사람 찾기</span><span class="name">SSD-MobileNet v1</span>
-      <span class="io">입력 <b>300×300 컬러</b><br>출력 <b>사람 상자 + 점수</b><br>COCO 사전학습 · INT8</span></div>
+      <span class="io">입력 <b>300×300 컬러</b><br>출력 <b>사람 상자 + 점수</b></span></div>
     <div class="a"><span class="ar">→</span><small><b>사람·움직임<br>있으면</b> 카메라<br>화면 (640×480<br>그대로)</small></div>
     <div class="nn"><span class="no">③  NN</span><span class="role">얼굴 찾기</span><span class="name">YuNet</span>
-      <span class="io">입력 <b>640×480 전체 화면</b><br>출력 <b>얼굴 상자 + 눈·코·입 5점</b><br>FP32</span></div>
+      <span class="io">입력 <b>640×480 전체 화면</b><br>출력 <b>얼굴 상자 + 눈·코·입 5점</b></span></div>
     <div class="a"><span class="ar">→</span><small>5점으로 똑바로<br>세워 112×112로<br>자른 얼굴<br><b>(여러 명이면<br>한 명씩 따로)</b></small></div>
     <div class="nn"><span class="no">④  NN</span><span class="role">얼굴 → 숫자</span><span class="name">SFace</span>
-      <span class="io">입력 <b>정렬된 얼굴 112×112</b><br>출력 <b>숫자 128개 (특징 벡터)</b><br>FP32 · 가중치 967만 개</span></div>
+      <span class="io">입력 <b>정렬된 얼굴 112×112</b><br>출력 <b>숫자 128개 (특징 벡터)</b></span></div>
   </div>
   <div class="out">
-    <span style="color:var(--sub)">④ 출력</span><span class="ar">→</span>
-    <span class="pill"><b>⑤ 누구인지 비교</b> <span style="color:var(--sub)">(NN 아님 · 단순 계산)</span><br>등록 사진의 128개 숫자와 <b>코사인 유사도</b> → 0.363 이상이면 같은 사람</span>
+    <span class="ar" style="margin-left:4px">④ →</span>
+    <span class="pill"><b>⑤ 누구인지 비교 (NN 아님)</b><br>등록 사진의 128개 숫자와 <b>코사인 유사도</b> → 0.363 이상이면 같은 사람</span>
   </div>
-  <p class="note3" style="margin-top:14px">②③④ 모두 <b>사전학습 모델</b> · 얼굴 "학습" 없음: 사진 → 128개 숫자로 바꿔 저장만 (등록 약 0.3초)</p>
-  <div class="foot"><span>실제 등록: 증명사진 ↔ 헤드셋 웹캠 화면 유사도 0.616 → 같은 사람으로 판정</span><span>3 / 6</span></div>
+  <div class="foot"><span></span><span>3 / 6</span></div>
 </section>
 
 <!-- 4 -->
