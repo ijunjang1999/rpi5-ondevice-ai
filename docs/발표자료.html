@@ -41,15 +41,21 @@
   .lead { font-size: 27px; line-height: 1.6; color: var(--sub); }
 
   /* slide 3: NN chain */
-  .chain { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr; align-items: stretch; }
-  .nn { border: 2px solid var(--line); border-radius: 16px; padding: 16px 16px 18px; display: flex; flex-direction: column; }
+  .chain { display: grid; grid-template-columns: 1fr 104px 1fr 104px 1fr 104px 1fr; align-items: stretch; }
+  .nn { border: 2px solid var(--line); border-radius: 16px; padding: 14px 14px 16px; display: flex; flex-direction: column; }
   .nn.gate { border-style: dashed; }
   .nn .no { font-size: 15px; font-weight: 800; color: var(--sub); }
-  .nn .role { font-size: 24px; font-weight: 800; margin: 2px 0 2px; }
+  .nn .role { font-size: 22px; font-weight: 800; margin: 2px 0 2px; }
   .nn .name { font-size: 18px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
-  .nn .io { font-size: 16px; line-height: 1.5; color: var(--sub); }
+  .nn .io { font-size: 15px; line-height: 1.5; color: var(--sub); }
   .nn .io b { color: var(--ink); font-weight: 700; }
-  .chain .a { display: grid; place-items: center; font-size: 28px; color: var(--sub); }
+  .chain .a { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--sub); }
+  .chain .a .ar { font-size: 30px; line-height: 1; color: var(--accent); }
+  .chain .a small { font-size: 13.5px; line-height: 1.35; text-align: center; margin-top: 4px; }
+  .chain .a small b { color: var(--ink); }
+  .out { margin-top: 18px; display: flex; align-items: center; gap: 14px; font-size: 19px; }
+  .out .pill { border: 2px dashed var(--line); border-radius: 12px; padding: 10px 16px; }
+  .out .ar { font-size: 26px; color: var(--accent); }
   .note3 { margin-top: 22px; font-size: 21px; color: var(--sub); line-height: 1.6; }
   .note3 b { color: var(--ink); }
 
@@ -142,24 +148,27 @@
 </section>
 
 <!-- 3 -->
-<section class="slide" data-note="이걸 위해 역할이 다른 신경망 세 개를 이어 붙였습니다. 맨 앞은 신경망이 아닌 간단한 움직임 감지로, 화면이 변할 때만 뒤의 신경망을 깨웁니다. 두 번째 SSD-MobileNet은 화면에서 사람을 찾아 상자를 칩니다. 세 번째 YuNet은 얼굴 위치와 눈, 코, 입 다섯 점을 찾습니다. 네 번째 SFace는 그 얼굴을 정렬해서 숫자 128개짜리 특징 벡터로 바꿉니다. 이 벡터를 미리 등록해 둔 사진의 벡터와 비교해서 누구인지 판단합니다. 세 모델 모두 공개된 사전학습 모델이라 따로 학습은 하지 않았고, 얼굴 등록은 사진을 벡터로 바꿔 저장하는 것뿐이라 0.3초 정도면 끝납니다.">
+<section class="slide" data-note="이걸 위해 역할이 다른 신경망 세 개를 이어 붙였습니다. 맨 앞은 신경망이 아닌 간단한 움직임 감지로, 화면이 변할 때만 카메라 화면을 300 곱하기 300으로 줄여 SSD-MobileNet에 넘깁니다. SSD는 화면에서 사람을 찾고, 사람이나 움직임이 있으면 원래 크기 화면을 YuNet에 넘깁니다. YuNet은 얼굴 위치와 눈, 코, 입 다섯 점을 찾고, 이 다섯 점으로 얼굴을 똑바로 세워 112 곱하기 112로 잘라 SFace에 넘깁니다. SFace도 가중치 967만 개짜리 신경망으로, 얼굴을 숫자 128개로 바꿉니다. 마지막으로 이 숫자들을 등록해 둔 사진의 숫자와 비교하는데, 이 비교는 신경망이 아니라 단순한 계산입니다. 세 모델 모두 공개된 사전학습 모델이라 따로 학습은 하지 않았고, 얼굴 등록은 사진을 벡터로 바꿔 저장하는 것뿐이라 0.3초 정도면 끝납니다.">
   <div class="kicker">2 · 어떤 신경망을 연결했나</div>
   <h2>역할이 다른 <span class="hl">NN 3개를 직렬 연결</span></h2>
   <div class="chain">
     <div class="nn gate"><span class="no">①  (NN 아님)</span><span class="role">움직임 감지</span><span class="name">MOG2 배경 차분</span>
       <span class="io">입력 <b>160×120 흑백</b><br>출력 <b>움직임 여부</b><br>→ 있을 때만 ②~④ 실행</span></div>
-    <div class="a">→</div>
-    <div class="nn"><span class="no">②</span><span class="role">사람 찾기</span><span class="name">SSD-MobileNet v1</span>
+    <div class="a"><span class="ar">→</span><small><b>움직임 있으면</b><br>카메라 화면<br>(300×300로 축소)</small></div>
+    <div class="nn"><span class="no">②  NN</span><span class="role">사람 찾기</span><span class="name">SSD-MobileNet v1</span>
       <span class="io">입력 <b>300×300 컬러</b><br>출력 <b>사람 상자 + 점수</b><br>COCO 사전학습 · INT8</span></div>
-    <div class="a">→</div>
-    <div class="nn"><span class="no">③</span><span class="role">얼굴 찾기</span><span class="name">YuNet</span>
+    <div class="a"><span class="ar">→</span><small><b>사람·움직임<br>있으면</b> 카메라<br>화면 (640×480<br>그대로)</small></div>
+    <div class="nn"><span class="no">③  NN</span><span class="role">얼굴 찾기</span><span class="name">YuNet</span>
       <span class="io">입력 <b>640×480 전체 화면</b><br>출력 <b>얼굴 상자 + 눈·코·입 5점</b><br>FP32</span></div>
-    <div class="a">→</div>
-    <div class="nn"><span class="no">④</span><span class="role">누구인지</span><span class="name">SFace</span>
-      <span class="io">입력 <b>정렬된 얼굴 112×112</b><br>출력 <b>128차원 특징 벡터</b><br>FP32</span></div>
+    <div class="a"><span class="ar">→</span><small><b>얼굴마다</b><br>5점으로 똑바로<br>세워 112×112로<br>자른 얼굴</small></div>
+    <div class="nn"><span class="no">④  NN</span><span class="role">얼굴 → 숫자</span><span class="name">SFace</span>
+      <span class="io">입력 <b>정렬된 얼굴 112×112</b><br>출력 <b>숫자 128개 (특징 벡터)</b><br>FP32 · 가중치 967만 개</span></div>
   </div>
-  <p class="note3">④의 벡터를 등록 사진 벡터와 <b>코사인 유사도</b>로 비교 → 0.363 이상이면 같은 사람<br>
-  모두 <b>사전학습 모델</b> · 얼굴 "학습" 없음: 사진 → 벡터로 바꿔 저장만 (등록 약 0.3초)</p>
+  <div class="out">
+    <span style="color:var(--sub)">④ 출력</span><span class="ar">→</span>
+    <span class="pill"><b>⑤ 누구인지 비교</b> <span style="color:var(--sub)">(NN 아님 · 단순 계산)</span><br>등록 사진의 128개 숫자와 <b>코사인 유사도</b> → 0.363 이상이면 같은 사람</span>
+  </div>
+  <p class="note3" style="margin-top:14px">②③④ 모두 <b>사전학습 모델</b> · 얼굴 "학습" 없음: 사진 → 128개 숫자로 바꿔 저장만 (등록 약 0.3초)</p>
   <div class="foot"><span>실제 등록: 증명사진 ↔ 헤드셋 웹캠 화면 유사도 0.616 → 같은 사람으로 판정</span><span>3 / 6</span></div>
 </section>
 
