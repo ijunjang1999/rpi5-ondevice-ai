@@ -14,89 +14,87 @@
   html, body { height: 100%; background: #20242c; font-family: var(--font); color: var(--ink); overflow: hidden; word-break: keep-all; }
   #stage { position: absolute; inset: 0; display: grid; place-items: center; }
   .slide { position: absolute; width: 1280px; height: 720px; background: var(--paper);
-           padding: 70px 90px 56px; display: none; flex-direction: column; transform-origin: center center; }
+           padding: 64px 84px 52px; display: none; flex-direction: column; transform-origin: center center; }
   .slide.on { display: flex; }
-  .kicker { font-size: 20px; font-weight: 800; color: var(--accent); letter-spacing: .04em; margin-bottom: 12px; }
-  h1 { font-size: 60px; line-height: 1.25; font-weight: 800; }
-  h2 { font-size: 46px; line-height: 1.3; font-weight: 800; margin-bottom: 36px; }
-  .hl { color: var(--accent); }
-  .big { font-size: 30px; line-height: 1.6; }
+  .kicker { font-size: 19px; font-weight: 800; color: var(--accent); letter-spacing: .04em; margin-bottom: 10px; }
+  h1 { font-size: 58px; line-height: 1.25; font-weight: 800; }
+  h2 { font-size: 42px; line-height: 1.3; font-weight: 800; margin-bottom: 28px; }
+  .hl { color: var(--accent); } .warmc { color: var(--warm); }
   .sub { color: var(--sub); }
   .foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 15px; color: var(--sub);
-          border-top: 1px solid var(--line); padding-top: 14px; }
+          border-top: 1px solid var(--line); padding-top: 12px; }
+  .quote { font-size: 27px; font-weight: 800; border-left: 6px solid var(--accent); padding: 4px 0 4px 20px; }
 
   .title { justify-content: center; background: linear-gradient(135deg, #fff 55%, var(--accent-soft)); }
-  .title .tag { align-self: flex-start; font-size: 20px; padding: 6px 16px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; margin-bottom: 28px; }
-  .title p { font-size: 26px; color: var(--sub); margin-top: 20px; }
-  .title .who { margin-top: 52px; font-size: 24px; }
+  .title .tag { align-self: flex-start; font-size: 20px; padding: 6px 16px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; margin-bottom: 26px; }
+  .title p { font-size: 26px; color: var(--sub); margin-top: 18px; }
+  .title .who { margin-top: 48px; font-size: 24px; color: var(--ink); }
 
-  /* flow */
-  .flow { display: flex; align-items: center; gap: 18px; margin: 10px 0 40px; }
-  .box { flex: 1; border: 2px solid var(--line); border-radius: 18px; padding: 26px 18px; text-align: center; }
-  .box .ic { font-size: 50px; line-height: 1; }
-  .box b { display: block; font-size: 26px; margin-top: 12px; }
+  /* slide 2 */
+  .flow { display: flex; align-items: center; gap: 16px; margin: 6px 0 34px; }
+  .box { flex: 1; border: 2px solid var(--line); border-radius: 18px; padding: 24px 16px; text-align: center; }
+  .box .ic { font-size: 48px; line-height: 1; }
+  .box b { display: block; font-size: 25px; margin-top: 12px; }
   .box span { display: block; font-size: 18px; color: var(--sub); margin-top: 4px; }
   .box.mid { border-color: var(--accent); background: var(--accent-soft); flex: 1.3; }
-  .arr { font-size: 36px; color: var(--sub); }
+  .arr { font-size: 34px; color: var(--sub); }
+  .lead { font-size: 27px; line-height: 1.6; color: var(--sub); }
 
-  /* lesson slides */
-  .contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-  .contrast > div { border-radius: 18px; padding: 28px 30px; }
-  .contrast .before { background: #f6f7f9; }
-  .contrast .after { background: var(--accent-soft); }
-  .contrast .lbl { font-size: 17px; font-weight: 800; letter-spacing: .05em; margin-bottom: 10px; color: var(--sub); }
-  .contrast .after .lbl { color: var(--accent); }
-  .contrast p { font-size: 27px; line-height: 1.55; }
-  .quote { margin-top: 34px; font-size: 30px; font-weight: 800; border-left: 6px solid var(--accent); padding: 6px 0 6px 22px; }
+  /* slide 3: NN chain */
+  .chain { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr; align-items: stretch; }
+  .nn { border: 2px solid var(--line); border-radius: 16px; padding: 16px 16px 18px; display: flex; flex-direction: column; }
+  .nn.gate { border-style: dashed; }
+  .nn .no { font-size: 15px; font-weight: 800; color: var(--sub); }
+  .nn .role { font-size: 24px; font-weight: 800; margin: 2px 0 2px; }
+  .nn .name { font-size: 18px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+  .nn .io { font-size: 16px; line-height: 1.5; color: var(--sub); }
+  .nn .io b { color: var(--ink); font-weight: 700; }
+  .chain .a { display: grid; place-items: center; font-size: 28px; color: var(--sub); }
+  .note3 { margin-top: 22px; font-size: 21px; color: var(--sub); line-height: 1.6; }
+  .note3 b { color: var(--ink); }
 
-  .scale { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-  .scale > div { border-radius: 18px; padding: 26px 30px; }
-  .gain { background: var(--ok-soft); } .cost { background: var(--warm-soft); }
-  .scale h3 { font-size: 26px; margin-bottom: 12px; }
-  .gain h3 { color: var(--ok); } .cost h3 { color: var(--warm); }
-  .scale li { font-size: 25px; line-height: 1.6; list-style: none; }
-
-  .q { display: flex; flex-direction: column; gap: 18px; }
-  .q div { font-size: 28px; padding: 18px 26px; border-radius: 14px; background: #f6f7f9; }
-  .q b { color: var(--accent); }
-
-  /* model table */
+  /* tables */
   table.mt { width: 100%; border-collapse: collapse; }
-  .mt th { font-size: 17px; color: var(--sub); text-align: left; padding: 0 12px 10px; border-bottom: 2px solid var(--line); }
-  .mt td { font-size: 23px; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-  .mt td.r { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
-  .mt small { display: block; font-size: 16px; color: var(--sub); }
+  .mt th { font-size: 16px; color: var(--sub); text-align: right; padding: 0 12px 8px; border-bottom: 2px solid var(--line); font-weight: 700; }
+  .mt th:first-child { text-align: left; }
+  .mt td { font-size: 23px; padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+  .mt td:first-child { text-align: left; font-weight: 700; }
+  .mt small { display: block; font-size: 15px; color: var(--sub); font-weight: 400; }
   .mt tr.ref td { color: var(--sub); }
-  .bar { height: 14px; border-radius: 7px; background: var(--accent); }
-  .bar.size { background: #9db4dd; }
+  .mt .em { color: var(--warm); font-weight: 800; }
 
-  /* compare bars */
-  .cmp { display: grid; grid-template-columns: 210px 1fr 130px; gap: 14px 18px; align-items: center; margin-top: 8px; }
-  .cmp .k { font-size: 24px; font-weight: 700; }
-  .cmp .v { font-size: 24px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
-  .cmp .track { height: 34px; background: #f1f3f6; border-radius: 8px; overflow: hidden; }
-  .cmp .fill { height: 100%; border-radius: 8px; background: var(--accent); }
-  .cmp .fill.s { background: #9db4dd; }
-  .legend { font-size: 18px; color: var(--sub); margin-top: 14px; }
+  .formula { margin-top: 18px; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: baseline;
+             background: var(--accent-soft); border-radius: 14px; padding: 14px 22px; }
+  .formula .f { font-size: 22px; font-weight: 800; }
+  .formula .ex { font-size: 19px; color: var(--sub); }
+  .formula code { font-family: Consolas, monospace; font-size: 19px; color: var(--ink); }
 
-  .bign { display: flex; gap: 26px; }
-  .bign > div { flex: 1; border-radius: 18px; padding: 26px 30px; background: #f6f7f9; }
-  .bign > div.a { background: var(--accent-soft); }
-  .bign b { display: block; font-size: 54px; line-height: 1.1; color: var(--accent); margin: 6px 0; }
-  .bign .lbl { font-size: 20px; font-weight: 800; color: var(--sub); }
-  .bign p { font-size: 22px; color: var(--sub); line-height: 1.5; }
+  /* slide 5: predicted vs actual */
+  .pv { display: grid; grid-template-columns: 170px 1fr 120px; gap: 6px 16px; align-items: center; }
+  .pv .k { font-size: 22px; font-weight: 800; grid-row: span 2; }
+  .pv .track { height: 26px; background: #f1f3f6; border-radius: 6px; overflow: hidden; }
+  .pv .fill { height: 100%; border-radius: 6px; }
+  .pv .fill.p { background: #b9c8e6; } .pv .fill.r { background: var(--accent); } .pv .fill.bad { background: var(--warm); }
+  .pv .v { font-size: 19px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .pv .gap { height: 8px; grid-column: 1 / -1; }
+  .legend { display: flex; gap: 22px; font-size: 17px; color: var(--sub); margin-bottom: 12px; }
+  .legend i { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
 
-  .two-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
-  .ph { font-size: 19px; font-weight: 800; color: var(--sub); margin-bottom: 12px; }
-  .cmp3 { display: grid; grid-template-columns: 120px 1fr 150px; gap: 9px 12px; align-items: center; }
-  .cmp3 .k { font-size: 19px; font-weight: 700; }
-  .cmp3 .v { font-size: 18px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-  .cmp3 .track { height: 24px; background: #f1f3f6; border-radius: 6px; overflow: hidden; }
-  .cmp3 .fill { height: 100%; background: var(--accent); border-radius: 6px; }
-  .cmp3 .fill.g { background: var(--ok); } .cmp3 .fill.w { background: var(--warm); }
-  .pc { font-size: 19px; line-height: 1.5; margin-top: 14px; padding: 10px 14px; border-radius: 10px; }
-  .pc.ok { background: var(--accent-soft); } .pc.warn { background: var(--warm-soft); }
+  /* slide 6: analysis */
+  .why { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; }
+  .why .card { border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; }
+  .why h3 { font-size: 21px; margin-bottom: 10px; }
+  .why .card p { font-size: 18px; line-height: 1.55; color: var(--sub); }
+  .why .card p b { color: var(--ink); }
+  .ai { display: grid; grid-template-columns: 110px 1fr 70px 90px; gap: 7px 10px; align-items: center; font-variant-numeric: tabular-nums; }
+  .ai .k { font-size: 18px; font-weight: 700; }
+  .ai .track { height: 20px; background: #f1f3f6; border-radius: 5px; overflow: hidden; }
+  .ai .fill { height: 100%; background: var(--accent); border-radius: 5px; }
+  .ai .fill.bad { background: var(--warm); }
+  .ai .v { font-size: 17px; font-weight: 800; text-align: right; }
+  .ai .t { font-size: 15px; color: var(--sub); text-align: right; }
+  .ai .h { font-size: 14px; color: var(--sub); font-weight: 700; }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
 
   /* speaker notes */
   #notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 42vh; overflow: auto; background: rgba(18,21,27,.94); color: #f1f3f7;
@@ -118,104 +116,115 @@
 <body>
 <div id="stage">
 
-<section class="slide title" data-note="안녕하세요, 장이준입니다. 저는 라즈베리파이와 웹캠 하나로 연구실 보안카메라 겸 연구시간 자동 기록기를 만들었습니다. 오늘은 어떻게 만들었는지보다, 만들면서 배운 점 위주로 말씀드리겠습니다.">
+<!-- 1 -->
+<section class="slide title" data-note="안녕하세요, 장이준입니다. 라즈베리파이 5와 웹캠 하나로 연구실 보안카메라 겸 연구시간 자동 기록기를 만들었습니다. 무엇을 만들었는지, 어떤 신경망들을 이어 붙였는지, 그리고 그 모델들의 크기와 실제 속도를 비교하면서 알게 된 점을 말씀드리겠습니다.">
   <span class="tag">Raspberry Pi 5 · 온디바이스 AI</span>
   <h1>연구실 보안카메라 +<br>연구시간 자동 기록</h1>
-  <p>만들면서 배운 것들</p>
+  <p>모델 크기 · 계산량 · 실제 속도로 본 엣지 추론</p>
   <p class="who">발표자: 장이준</p>
 </section>
 
-<section class="slide" data-note="한 장으로 설명드리면, 연구실 컴퓨터 앞에 웹캠을 두고 라즈베리파이가 직접 얼굴을 알아봅니다. 모르는 사람이 오면 폰으로 알림을 보내고, 등록된 사람이면 자리에 앉아 있던 시간을 자동으로 쌓아 줍니다. 중요한 건 영상을 서버로 보내지 않고 이 작은 기기 안에서 다 처리한다는 점입니다. 밖으로 나가는 건 알림용 사진 한 장뿐입니다.">
-  <div class="kicker">무엇을 만들었나</div>
-  <h2>카메라 앞에 앉으면, <span class="hl">Pi가 알아서 기록</span></h2>
+<!-- 2 -->
+<section class="slide" data-note="먼저 무엇을 만들었는지입니다. 연구실 책상 앞에 웹캠을 두면, 라즈베리파이가 화면 속 사람이 누구인지 기기 안에서 직접 판단합니다. 등록되지 않은 사람이면 폰으로 사진과 함께 알림을 보내고, 등록된 사람이면 자리에 앉아 있던 시간을 연구시간으로 자동 기록합니다. 영상은 서버로 보내지 않고 모두 Pi 안에서 처리합니다.">
+  <div class="kicker">1 · 무엇을 만들었나</div>
+  <h2>카메라 앞에 앉으면, <span class="hl">Pi가 알아서 판단</span></h2>
   <div class="flow">
     <div class="box"><div class="ic">📷</div><b>웹캠</b><span>책상 앞</span></div>
     <div class="arr">→</div>
-    <div class="box mid"><div class="ic">🧠</div><b>Raspberry Pi 5</b><span>누가 왔는지 기기 안에서 판단</span></div>
+    <div class="box mid"><div class="ic">🧠</div><b>Raspberry Pi 5</b><span>누구인지 기기 안에서 판단</span></div>
     <div class="arr">→</div>
-    <div class="box"><div class="ic">🔔</div><b>모르는 사람</b><span>폰으로 알림</span></div>
-    <div class="box"><div class="ic">⏱️</div><b>등록된 사람</b><span>연구시간 기록</span></div>
+    <div class="box"><div class="ic">🔔</div><b>모르는 사람</b><span>폰으로 사진 알림</span></div>
+    <div class="box"><div class="ic">⏱️</div><b>등록된 사람</b><span>연구시간 자동 기록</span></div>
   </div>
-  <p class="big sub">영상은 기기 안에서만 처리 (알림 사진 1장만 폰으로) · 초당 약 15장</p>
-  <div class="foot"><span>Raspberry Pi 5 온디바이스 AI</span><span>2 / 7</span></div>
+  <p class="lead">영상은 서버로 보내지 않고 기기 안에서 처리 (밖으로 나가는 건 알림 사진 1장)</p>
+  <div class="foot"><span>Raspberry Pi 5 · USB 웹캠 640×480</span><span>2 / 6</span></div>
 </section>
 
-<section class="slide" data-note="사용한 모델입니다. 직접 학습시킨 모델은 없고, 공개된 사전학습 모델 세 개를 단계별로 이어 붙였습니다. 표에는 파일 크기와 함께, 실제 입력 크기에서 곱셈-덧셈을 몇 번 하는지인 MAC과, 라즈베리파이에서 제가 직접 잰 처리 시간을 넣었습니다. 참고로 수업 실습의 가위바위보 모델도 같이 재 봤습니다.">
-  <div class="kicker">사용한 모델 (모두 사전학습 · Pi 5에서 직접 측정)</div>
-  <h2>모델 3개를 <span class="hl">단계별로 연결</span></h2>
+<!-- 3 -->
+<section class="slide" data-note="이걸 위해 역할이 다른 신경망 세 개를 이어 붙였습니다. 맨 앞은 신경망이 아닌 간단한 움직임 감지로, 화면이 변할 때만 뒤의 신경망을 깨웁니다. 두 번째 SSD-MobileNet은 화면에서 사람을 찾아 상자를 칩니다. 세 번째 YuNet은 얼굴 위치와 눈, 코, 입 다섯 점을 찾습니다. 네 번째 SFace는 그 얼굴을 정렬해서 숫자 128개짜리 특징 벡터로 바꿉니다. 이 벡터를 미리 등록해 둔 사진의 벡터와 비교해서 누구인지 판단합니다. 세 모델 모두 공개된 사전학습 모델이라 따로 학습은 하지 않았고, 얼굴 등록은 사진을 벡터로 바꿔 저장하는 것뿐이라 0.3초 정도면 끝납니다.">
+  <div class="kicker">2 · 어떤 신경망을 연결했나</div>
+  <h2>역할이 다른 <span class="hl">NN 3개를 직렬 연결</span></h2>
+  <div class="chain">
+    <div class="nn gate"><span class="no">①  (NN 아님)</span><span class="role">움직임 감지</span><span class="name">MOG2 배경 차분</span>
+      <span class="io">입력 <b>160×120 흑백</b><br>출력 <b>움직임 여부</b><br>→ 있을 때만 ②~④ 실행</span></div>
+    <div class="a">→</div>
+    <div class="nn"><span class="no">②</span><span class="role">사람 찾기</span><span class="name">SSD-MobileNet v1</span>
+      <span class="io">입력 <b>300×300 컬러</b><br>출력 <b>사람 상자 + 점수</b><br>COCO 사전학습 · INT8</span></div>
+    <div class="a">→</div>
+    <div class="nn"><span class="no">③</span><span class="role">얼굴 찾기</span><span class="name">YuNet</span>
+      <span class="io">입력 <b>640×480 전체 화면</b><br>출력 <b>얼굴 상자 + 눈·코·입 5점</b><br>FP32</span></div>
+    <div class="a">→</div>
+    <div class="nn"><span class="no">④</span><span class="role">누구인지</span><span class="name">SFace</span>
+      <span class="io">입력 <b>정렬된 얼굴 112×112</b><br>출력 <b>128차원 특징 벡터</b><br>FP32</span></div>
+  </div>
+  <p class="note3">④의 벡터를 등록 사진 벡터와 <b>코사인 유사도</b>로 비교 → 0.363 이상이면 같은 사람<br>
+  모두 <b>사전학습 모델</b> · 얼굴 "학습" 없음: 사진 → 벡터로 바꿔 저장만 (등록 약 0.3초)</p>
+  <div class="foot"><span>실제 등록: 증명사진 ↔ 헤드셋 웹캠 화면 유사도 0.616 → 같은 사람으로 판정</span><span>3 / 6</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-note="그럼 이 모델들은 얼마나 크고, 얼마나 계산할까요. 모델 크기는 가중치 개수로 봤습니다. SFace가 967만 개로 가장 크고, YuNet은 5만 3천 개로 아주 작습니다. 계산량은 곱하고 더하는 횟수인 MAC으로 셌습니다. 컨볼루션 한 층의 MAC은 출력 크기 곱하기 채널 곱하기 커널 크기 곱하기 입력 채널입니다. 예를 들어 SSD 첫 층은 150 곱하기 150 출력에 24채널, 3 곱하기 3 커널에 입력 3채널이라 약 1,460만 번입니다. 이걸 모든 층에 대해 더하면 SSD가 7억 2,800만 번으로 가장 많고, YuNet은 2억 5,800만 번입니다. 이 숫자만 보면 SSD가 가장 느리고 YuNet은 빠를 거라고 예상하게 됩니다.">
+  <div class="kicker">3 · 모델 크기와 계산량</div>
+  <h2>가중치 수와 MAC으로 <span class="hl">예상해 보면</span></h2>
   <table class="mt">
-    <tr><th>단계</th><th>모델</th><th style="text-align:right">파일 크기</th><th style="text-align:right">계산량 (MAC)</th><th style="text-align:right">Pi 처리 시간</th></tr>
-    <tr><td>① 움직임</td><td>MOG2 <small>배경 차분 (AI 모델 아님)</small></td><td class="r">–</td><td class="r">–</td><td class="r">0.7 ms</td></tr>
-    <tr><td>② 사람 찾기</td><td>SSD-MobileNet v1 <small>INT8 · 입력 300×300</small></td><td class="r">4.2 MB</td><td class="r">728 M</td><td class="r">18.8 ms</td></tr>
-    <tr><td>③ 얼굴 찾기</td><td>YuNet <small>FP32 · 입력 = 화면 전체 640×480</small></td><td class="r">0.23 MB</td><td class="r">258 M</td><td class="r">36.6 ms</td></tr>
-    <tr><td>④ 얼굴 → 숫자</td><td>SFace <small>FP32 · 입력 = 얼굴 조각 112×112</small></td><td class="r">38.7 MB</td><td class="r">574 M</td><td class="r">21.7 ms</td></tr>
-    <tr class="ref"><td>(참고) 실습</td><td>가위바위보 DenseNet <small>FP32 · 입력 64×64</small></td><td class="r">27.9 MB</td><td class="r">231 M</td><td class="r">6.8 ms</td></tr>
+    <tr><th>모델</th><th>가중치 수</th><th>정밀도 (가중치 1개)</th><th>실제 입력</th><th>MAC (1회 추론)</th></tr>
+    <tr><td>SSD-MobileNet <small>사람 찾기</small></td><td>4.10 M</td><td>INT8 (1 B)</td><td>300×300</td><td>728 M</td></tr>
+    <tr><td>YuNet <small>얼굴 찾기</small></td><td>0.053 M</td><td>FP32 (4 B)</td><td>640×480</td><td>258 M</td></tr>
+    <tr><td>SFace <small>얼굴 → 벡터</small></td><td>9.67 M</td><td>FP32 (4 B)</td><td>112×112</td><td>574 M</td></tr>
+    <tr class="ref"><td>DenseNet <small>(참고) 수업 실습</small></td><td>6.88 M</td><td>FP32 (4 B)</td><td>64×64</td><td>231 M</td></tr>
   </table>
-  <div class="foot"><span>MAC = 모델 파일의 Conv/FC 레이어에서 계산 · 시간 = 30회 중앙값 · Pi 5 (4 코어)</span><span>3 / 7</span></div>
+  <div class="formula">
+    <span class="f">Conv 1층 MAC</span><span><code>H<sub>out</sub> × W<sub>out</sub> × C<sub>out</sub> × K × K × C<sub>in</sub></code></span>
+    <span class="f">예) SSD 첫 층</span><span class="ex"><code>150 × 150 × 24 × 3 × 3 × 3</code> = 14.6 M → 모든 Conv/FC 층 합 = 728 M</span>
+  </div>
+  <div class="foot"><span>가중치 · MAC = 모델 파일의 Conv/FC 층에서 직접 계산 (활성화 · 후처리 연산 제외)</span><span>4 / 6</span></div>
 </section>
 
-<section class="slide" data-note="첫 번째로 배운 건 속도를 무엇으로 예측할 수 있느냐입니다. 처음엔 큰 모델이 느릴 거라 생각했는데, 가장 작은 YuNet이 가장 느렸습니다. 그래서 곱셈-덧셈 횟수인 MAC으로 따져 봤습니다. 왼쪽은 같은 YuNet에 입력 크기만 바꾼 결과입니다. 화소가 4배 늘 때마다 MAC도 약 4.6배, 시간도 약 5배 늘어서, 같은 모델 안에서는 MAC이 속도를 잘 설명합니다. 그런데 오른쪽처럼 모델끼리 비교하면 다릅니다. 1초에 처리하는 MAC이 SSD는 약 39기가인데 YuNet은 7기가로, 5배 넘게 차이가 납니다. YuNet은 아주 얇은 구조에 큰 화면을 다뤄서 계산보다 메모리 이동이 병목인 것으로 보이고, 정수 8비트로 도는 SSD와 실행 방식도 다릅니다. 결국 모델 크기도, MAC도 속도를 다 말해 주지 않고, 실제 기기에서 재 봐야 한다는 걸 배웠습니다.">
-  <div class="kicker">배운 점 1 · MAC으로 따져 보기</div>
-  <h2>크기도, MAC도 <span class="hl">속도를 다 말해 주진 않는다</span></h2>
-  <div class="two-panel">
-    <div class="panel">
-      <div class="ph">같은 모델(YuNet), 입력만 바꾸면</div>
-      <div class="cmp3">
-        <div class="k">160×120</div><div class="track"><div class="fill" style="width:4%"></div></div><div class="v">13.8 M · 1.5 ms</div>
-        <div class="k">320×240</div><div class="track"><div class="fill" style="width:19%"></div></div><div class="v">55.7 M · 6.9 ms</div>
-        <div class="k">640×480</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="v">258 M · 36.2 ms</div>
+<!-- 5 -->
+<section class="slide" data-note="그런데 실제로 라즈베리파이에서 돌려 보니 예상과 달랐습니다. 연한 막대는 MAC을 기준으로 예상한 시간이고, 진한 막대는 실제로 30번 재서 얻은 시간입니다. 예상치는 가장 빨랐던 SSD의 처리 속도, 초당 387억 번을 다른 모델에도 똑같이 적용해서 계산했습니다. SSD와 DenseNet은 거의 예상대로 나왔고 SFace도 1.5배 정도 차이였습니다. 그런데 YuNet은 6.7밀리초를 예상했는데 실제로는 36.6밀리초로, 5배 넘게 느렸습니다. 계산량이 가장 적은 축에 드는 모델이 실제로는 가장 느렸던 겁니다.">
+  <div class="kicker">4 · 실제로 돌려 보니</div>
+  <h2>MAC 예상과 <span class="warmc">실제 속도가 달랐다</span></h2>
+  <div class="legend"><span><i style="background:#b9c8e6"></i>MAC으로 예상한 시간 (SSD 속도 38.7 GMAC/s 가정)</span><span><i style="background:var(--accent)"></i>Pi 5 실측 (30회 중앙값)</span></div>
+  <div class="pv">
+    <div class="k">SSD</div><div class="track"><div class="fill p" style="width:51%"></div></div><div class="v">18.8 ms</div>
+    <div class="track"><div class="fill r" style="width:51%"></div></div><div class="v">18.8 ms</div>
+    <div class="gap"></div>
+    <div class="k">SFace</div><div class="track"><div class="fill p" style="width:40%"></div></div><div class="v">14.8 ms</div>
+    <div class="track"><div class="fill r" style="width:59%"></div></div><div class="v">21.7 ms</div>
+    <div class="gap"></div>
+    <div class="k">YuNet</div><div class="track"><div class="fill p" style="width:18%"></div></div><div class="v">6.7 ms</div>
+    <div class="track"><div class="fill bad" style="width:100%"></div></div><div class="v" style="color:var(--warm)">36.6 ms</div>
+    <div class="gap"></div>
+    <div class="k">DenseNet</div><div class="track"><div class="fill p" style="width:16%"></div></div><div class="v">6.0 ms</div>
+    <div class="track"><div class="fill r" style="width:19%"></div></div><div class="v">6.8 ms</div>
+  </div>
+  <p class="quote" style="margin-top:20px">YuNet: 예상 6.7 ms → 실제 36.6 ms (<span class="warmc">5.5배 느림</span>)</p>
+  <div class="foot"><span>예상 시간 = MAC ÷ 38.7 GMAC/s</span><span>5 / 6</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-note="왜 이런 차이가 났는지 분석했습니다. 첫째, YuNet은 가중치가 5만 개뿐인 아주 얇은 모델이라 채널 수가 대부분 16개 정도입니다. 그런데 640 곱하기 480 화면 전체를 그대로 다루니 중간 결과인 특징맵은 1,180만 개로 네 모델 중 가장 큽니다. 계산 한 번당 메모리에서 읽고 쓰는 데이터 양을 보면, 특징맵 값 하나에 계산이 22번뿐이라 다른 모델의 5분의 1에서 20분의 1 수준입니다. 그래서 CPU가 계산보다 데이터를 기다리는 데 시간을 쓰는, 메모리 병목 상태로 보입니다. 오른쪽처럼 이 비율이 낮을수록 실제 처리 속도도 낮게 나왔습니다. 둘째, SSD는 가중치를 8비트 정수로 저장해 같은 비율의 SFace보다 1.5배 빨랐습니다. 반대로 같은 YuNet 안에서 입력만 줄이면 시간도 MAC에 비례해서 줄었습니다. 결론적으로, 엣지에서 속도는 계산량만이 아니라 데이터를 얼마나 움직이느냐와 정밀도가 함께 결정한다는 걸 배웠습니다. 감사합니다.">
+  <div class="kicker">5 · 왜 달랐나</div>
+  <h2>계산은 적은데, <span class="hl">데이터 이동이 많았다</span></h2>
+  <div class="why">
+    <div class="card">
+      <h3>계산 1번당 다루는 데이터 (MAC ÷ 특징맵 크기)</h3>
+      <div class="ai">
+        <span class="h">모델</span><span></span><span class="h" style="text-align:right">비율</span><span class="h" style="text-align:right">실제 효율</span>
+        <span class="k">DenseNet</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">411</span><span class="t">34.0 G/s</span>
+        <span class="k">SFace</span><div class="track"><div class="fill" style="width:28%"></div></div><span class="v">114</span><span class="t">26.5 G/s</span>
+        <span class="k">SSD (INT8)</span><div class="track"><div class="fill" style="width:25%"></div></div><span class="v">103</span><span class="t">38.7 G/s</span>
+        <span class="k">YuNet</span><div class="track"><div class="fill bad" style="width:5.3%"></div></div><span class="v" style="color:var(--warm)">22</span><span class="t" style="color:var(--warm)">7.1 G/s</span>
       </div>
-      <p class="pc ok">화소 ×4 → MAC ×4.6 → 시간 ×5<br><b>MAC이 속도를 잘 설명</b></p>
+      <p style="margin-top:10px">YuNet: 가중치 5만 개 · 채널 대부분 <b>16개</b>인데 <b>640×480 전체</b>를 다룸 → 특징맵 <b>11.8 M</b>(최대) → <b>메모리 병목</b>으로 추정</p>
     </div>
-    <div class="panel">
-      <div class="ph">모델끼리 비교하면 (1초에 처리한 MAC)</div>
-      <div class="cmp3">
-        <div class="k">SSD (INT8)</div><div class="track"><div class="fill g" style="width:100%"></div></div><div class="v">38.7 G/s</div>
-        <div class="k">DenseNet</div><div class="track"><div class="fill g" style="width:88%"></div></div><div class="v">34.0 G/s</div>
-        <div class="k">SFace</div><div class="track"><div class="fill g" style="width:68%"></div></div><div class="v">26.5 G/s</div>
-        <div class="k">YuNet</div><div class="track"><div class="fill w" style="width:18%"></div></div><div class="v">7.1 G/s</div>
-      </div>
-      <p class="pc warn">같은 계산도 효율이 5배 차이<br><b>구조 · INT8 여부 · 실행 방식</b>이 좌우</p>
+    <div class="stack">
+      <div class="card"><h3>② 정밀도: INT8이 빠르다</h3><p>SSD와 SFace는 비율이 비슷(103 vs 114)한데 SSD가 <b>1.5배</b> 효율적 → INT8(1 B)·TFLite vs FP32(4 B)·OpenCV</p></div>
+      <div class="card"><h3>③ 같은 모델 안에선 MAC이 맞다</h3><p>YuNet 입력 160×120 → 320×240 → 640×480<br>MAC 13.8 → 55.7 → 258 M · 시간 <b>1.5 → 6.9 → 36.2 ms</b></p></div>
     </div>
   </div>
-  <p class="quote" style="margin-top:22px">예측은 MAC으로, 결론은 실제 기기에서 재 보고</p>
-  <div class="foot"><span>YuNet 효율 저하 원인은 추정 (얇은 채널 + 큰 특징맵 → 메모리 병목, FP32 · OpenCV 실행)</span><span>4 / 7</span></div>
-</section>
-
-<section class="slide" data-note="두 번째는 학습 시간에 대한 겁니다. 처음엔 제 얼굴을 인식시키려면 사진을 모아서 모델을 다시 학습시켜야 한다고 생각했습니다. 그런데 실제로는 학습이 전혀 필요 없었습니다. 이미 수많은 얼굴로 학습된 모델이 사진을 숫자 128개로 바꿔 주고, 저는 그 숫자만 저장해 두었다가 비교합니다. 그래서 사진 5장을 등록하는 데 0.3초면 끝나고, 사람을 새로 추가해도 다시 학습할 필요가 없습니다. 대신 조명이 특이한 우리 연구실에 맞춰 모델을 더 좋게 만들 수는 없다는 한계가 있습니다.">
-  <div class="kicker">배운 점 2</div>
-  <h2>내 얼굴 "학습"? <span class="hl">학습 없이 0.3초</span></h2>
-  <div class="bign">
-    <div class="a"><span class="lbl">사진 5장 등록</span><b>0.3 초</b><p>재학습 없이 얼굴을 숫자 128개로 바꿔 저장만 함</p></div>
-    <div><span class="lbl">사람 추가할 때 재학습</span><b>0 회</b><p>폴더에 사진만 넣으면 끝</p></div>
-    <div><span class="lbl">같은 사람 유사도</span><b>0.79</b><p>판정 기준 0.363 이상이면 같은 사람</p></div>
-  </div>
-  <p class="quote">사전학습 모델 + 등록 = 학습 없는 개인화 <span class="sub" style="font-weight:600;font-size:22px">(대신 우리 환경에 맞춰 개선은 못 함)</span></p>
-  <div class="foot"><span>※ 샘플 얼굴 사진 5장으로 Pi에서 측정</span><span>5 / 7</span></div>
-</section>
-
-<section class="slide" data-note="세 번째는 작은 기기에서의 최적화입니다. 사람이 있을 때는 네 단계를 다 돌려서 한 장에 약 78밀리초가 걸립니다. 그런데 아무도 없을 때는 움직임 감지만 돌리니 0.7밀리초면 됩니다. 프레임당 계산량이 약 100배 차이가 납니다. 밤이나 주말처럼 아무도 없는 시간이 길수록 이 차이가 그대로 아낀 계산이 됩니다. 그래서 더 빠른 모델을 찾는 것보다, 언제 모델을 돌릴지 정하는 게 훨씬 효과가 컸습니다.">
-  <div class="kicker">배운 점 3</div>
-  <h2>가장 큰 최적화는 <span class="hl">안 돌리는 것</span></h2>
-  <div class="bign">
-    <div><span class="lbl">사람이 있을 때 (4단계 전부)</span><b>≈ 78 ms</b><p>0.7 + 18.8 + 36.6 + 21.7 ms / 프레임</p></div>
-    <div class="a"><span class="lbl">아무도 없을 때 (움직임 감지만)</span><b>0.7 ms</b><p>나머지 모델은 쉬게 둠</p></div>
-    <div><span class="lbl">프레임당 계산 차이</span><b>≈ 100배</b><p>밤·주말처럼 빈 시간이 길수록 이득</p></div>
-  </div>
-  <p class="quote">작은 기기에선 "더 빠른 모델"보다 "언제 돌릴지"가 효과적</p>
-  <div class="foot"><span>대가: 가만히 있는 사람을 놓칠 수 있어 1초마다 한 번은 확인</span><span>6 / 7</span></div>
-</section>
-
-<section class="slide" data-note="마지막으로 숫자 밖에서 배운 것들입니다. AI는 누구인지까지는 알려 주지만, 고개를 숙이거나 잠깐 자리를 비울 때를 연구시간으로 칠지는 제가 정해야 했습니다. 코드는 AI 도구의 도움을 많이 받았지만, 실제 기기에서 확인하고 결정하는 건 제 몫이었습니다. 그리고 연구시간을 재는 건 쓰기에 따라 감시가 될 수 있어서, 본인 동의를 받은 사람만 등록하도록 했습니다. 만들 수 있는가보다 써도 되는가를 먼저 묻게 된 프로젝트였습니다. 감사합니다.">
-  <div class="kicker">배운 점 4 · 마무리</div>
-  <h2>숫자 밖에서 배운 것</h2>
-  <div class="q">
-    <div><b>정의</b> — "누구다"는 AI가, "연구시간이 뭔지"는 내가 정해야 했다</div>
-    <div><b>AI 도구</b> — 코드는 도움을 받아도, 실제 기기에서 확인·결정은 내 몫</div>
-    <div><b>사람</b> — 연구시간 측정은 감시가 될 수 있다 → 본인 동의한 사람만 등록</div>
-  </div>
-  <p class="quote">"만들 수 있는가"보다 "써도 되는가"를 먼저 묻게 됐다</p>
-  <div class="foot"><span>github.com/ijunjang1999/rpi5-ondevice-ai</span><span>7 / 7 · 감사합니다</span></div>
+  <p class="quote" style="margin-top:18px">엣지 속도 = 계산량 × <span class="hl">데이터 이동</span> × <span class="hl">정밀도</span> — MAC으로 예상하고, 기기에서 확인</p>
+  <div class="foot"><span>github.com/ijunjang1999/rpi5-ondevice-ai</span><span>6 / 6 · 감사합니다</span></div>
 </section>
 
 </div>
