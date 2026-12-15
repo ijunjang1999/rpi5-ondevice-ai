@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로젝트 진행 정리</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --paper: #fff; --ink: #1b1f27; --sub: #5b6472; --line: #dfe3ea;
+    --accent: #1f4e9c; --accent-soft: #e8eef9; --ok: #2e7d4f; --ok-soft: #e6f3ec; --warn: #b4442f; --warn-soft: #fbeceA;
+    --todo: #8a6100; --todo-soft: #fbf3df;
+    --font: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15181d; --paper: #1d2128; --ink: #e7e9ee; --sub: #a0a8b6; --line: #333a45;
+            --accent: #7fa6ea; --accent-soft: #24324a; --ok: #6cc596; --ok-soft: #1f3329; --warn: #ee8b75; --warn-soft: #3a2420;
+            --todo: #e6bf5c; --todo-soft: #3a311b; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.6; word-break: keep-all; }
+  main { max-width: 980px; margin: 0 auto; padding: 40px 20px 80px; }
+  header { margin-bottom: 28px; }
+  .kicker { color: var(--accent); font-weight: 800; font-size: 14px; letter-spacing: .05em; }
+  h1 { font-size: 34px; line-height: 1.3; margin: 6px 0 10px; }
+  .meta { color: var(--sub); font-size: 15px; }
+  .meta a { color: var(--accent); }
+  section { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; margin-bottom: 18px; }
+  h2 { font-size: 22px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  h2 .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; }
+  h3 { font-size: 17px; margin: 16px 0 6px; }
+  p, li, td, th { font-size: 15.5px; }
+  .sub { color: var(--sub); }
+  ul { padding-left: 20px; }
+  li { margin: 3px 0; }
+  code { font-family: Consolas, "D2Coding", monospace; font-size: 14px; background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; }
+  pre { font-family: Consolas, "D2Coding", monospace; font-size: 13.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; line-height: 1.55; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .stat { background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 28px; color: var(--accent); line-height: 1.2; }
+  .stat span { font-size: 13.5px; color: var(--sub); }
+
+  .pipe { display: flex; align-items: stretch; gap: 6px; margin: 4px 0 6px; flex-wrap: wrap; }
+  .st { flex: 1 1 150px; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; }
+  .st.gate { border-color: var(--accent); background: var(--accent-soft); }
+  .st b { display: block; font-size: 16px; }
+  .st span { font-size: 13px; color: var(--sub); }
+  .ar { align-self: center; color: var(--sub); }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13.5px; color: var(--sub); font-weight: 700; }
+  .tbl { overflow-x: auto; }
+
+  .tl { position: relative; padding-left: 26px; }
+  .tl::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .ev { position: relative; margin-bottom: 18px; }
+  .ev::before { content: ""; position: absolute; left: -24px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
+  .ev .d { font-weight: 800; color: var(--accent); font-size: 14px; }
+  .ev .t { font-weight: 700; font-size: 16.5px; }
+
+  .tag { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.todo { background: var(--todo-soft); color: var(--todo); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+
+  .lesson { border-left: 4px solid var(--accent); padding: 4px 0 4px 14px; margin: 12px 0; }
+  .lesson b { display: block; }
+
+  footer { text-align: center; color: var(--sub); font-size: 13px; margin-top: 30px; }
+  @media (max-width: 720px) {
+    main { padding: 24px 16px 60px; }
+    h1 { font-size: 26px; }
+    section { padding: 20px 18px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .ar { display: none; }
+  }
+  @media print { body { background: #fff; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="kicker">라즈베리파이 5로 만드는 온디바이스 AI · 기말 과제</div>
+  <h1>연구실 보안카메라 + 연구시간 자동 기록<br>진행 정리</h1>
+  <p class="meta">기간 2026.11.04 ~ 12.15 · 코드 <a href="https://github.com/ijunjang1999/rpi5-ondevice-ai">github.com/ijunjang1999/rpi5-ondevice-ai</a></p>
+</header>
+
+<section>
+  <h2><span class="n">1</span>한눈에 보기</h2>
+  <p>Raspberry Pi 5와 USB 웹캠 하나로, 연구실 컴퓨터 앞에 두고 <b>미등록 인물 감지(보안)</b>와 <b>등록된 사람의 연구시간 자동 기록</b>을 동시에 하는 시스템입니다. 모든 AI 추론은 Pi 안에서 처리합니다.</p>
+  <div class="stats" style="margin-top:16px">
+    <div class="stat"><b>~15 FPS</b><span>RP5 전체 처리 (웹캠 상한)</span></div>
+    <div class="stat"><b>~19 ms</b><span>사람 검출 1회 (RP5 실측)</span></div>
+    <div class="stat"><b>4단계</b><span>움직임 → 사람 → 얼굴 → 인식</span></div>
+    <div class="stat"><b>0</b><span>외부 서버로 나가는 영상</span></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">2</span>진행 타임라인</h2>
+  <div class="tl">
+    <div class="ev"><div class="d">11.04</div><div class="t">강의 자료 수령</div>
+      <p class="sub">PDF·PPTX·실습 매뉴얼 3종·실습 zip 검토. 가위바위보(DenseNet TFLite) 실습 프로세스 정리.</p></div>
+    <div class="ev"><div class="d">11.10</div><div class="t">실습 환경 구축 (데스크탑 + 유선 연결)</div>
+      <ul>
+        <li>SD카드 재굽기 (쓰기 오류 → 디스크 초기화 후 성공)</li>
+        <li>Wi-Fi 없는 데스크탑에 USB LAN 어댑터 + Windows 인터넷 공유(ICS)로 Pi 연결</li>
+        <li>pyenv Python 3.11 + numpy 1.26.4 + tflite-runtime 2.14 + opencv 4.11 환경 구성</li>
+        <li>가위바위보 실습 동작 확인: 추론 ~9 ms, 카메라 포함 ~14 FPS</li>
+      </ul></div>
+    <div class="ev"><div class="d">11.24</div><div class="t">주제 확정 · 구현 · GitHub 공개</div>
+      <ul>
+        <li>주제: 스마트 보안카메라 + 얼굴 인식 → 연구시간 체크까지 확장</li>
+        <li>4단계 파이프라인, 이벤트 녹화, 웹 대시보드, 텔레그램 알림, 연구시간 세션 기록 구현</li>
+        <li>사람 검출 모델 교체 (EfficientDet → SSD-MobileNet INT8)</li>
+        <li>부팅 시 자동 실행 서비스 등록 (sudo 불필요), Pi에 배포</li>
+      </ul></div>
+    <div class="ev"><div class="d">12.02</div><div class="t">중간 진행 보고 (출석 인증)</div></div>
+    <div class="ev"><div class="d">12.15</div><div class="t">텔레그램 봇 연결 · 발표 자료 작성</div>
+      <ul>
+        <li>텔레그램 봇 생성 및 Pi 알림 연결 (PC·Pi 양쪽에서 테스트 메시지 전송 성공)</li>
+        <li>네트워크 재연결 후 Pi IP 변경 대응</li>
+        <li>3분 발표용 HTML 슬라이드 작성 (배운 점 위주)</li>
+      </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>시스템 구조</h2>
+  <div class="pipe">
+    <div class="st gate"><b>① 움직임 감지</b><span>MOG2 · 160×120</span></div><div class="ar">→</div>
+    <div class="st"><b>② 사람 검출</b><span>SSD-MobileNet v1 INT8</span></div><div class="ar">→</div>
+    <div class="st"><b>③ 얼굴 검출</b><span>YuNet (ONNX)</span></div><div class="ar">→</div>
+    <div class="st"><b>④ 얼굴 인식</b><span>SFace · 코사인 ≥ 0.363</span></div>
+  </div>
+  <p class="sub" style="margin-top:10px">움직임이 있을 때만 ②~④를 실행합니다. 가만히 앉아 있는 사람을 놓치지 않도록 1초마다 한 번은 강제로 확인합니다.</p>
+  <h3>모듈 구성</h3>
+  <div class="tbl"><table>
+    <tr><th>파일</th><th>역할</th></tr>
+    <tr><td><code>app.py</code></td><td>메인 루프 (카메라 → 단계별 추론 → 표시·이벤트·연구시간)</td></tr>
+    <tr><td><code>seccam/detectors.py</code></td><td>카메라 스레드, 움직임/사람/얼굴 모델</td></tr>
+    <tr><td><code>seccam/events.py</code></td><td>이벤트 스냅샷, 녹화(직전 2초 포함), CSV, 미등록 알림</td></tr>
+    <tr><td><code>seccam/presence.py</code></td><td>연구시간 세션, 일·주 합계, 하루 요약</td></tr>
+    <tr><td><code>seccam/web.py</code></td><td>Flask 실시간 스트림 + 대시보드 (:8000)</td></tr>
+    <tr><td><code>seccam/notify.py</code></td><td>텔레그램 전송 (별도 스레드)</td></tr>
+    <tr><td><code>tools/</code></td><td>얼굴 등록 촬영, 텔레그램 설정, 자동 실행 서비스 등록</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>기능 현황</h2>
+  <div class="tbl"><table>
+    <tr><th>기능</th><th>내용</th><th>상태</th></tr>
+    <tr><td>미등록 인물 알림</td><td>스냅샷 + 텔레그램 "⚠️ 미등록 인물 / 사람 감지"</td><td><span class="tag ok">완료</span></td></tr>
+    <tr><td>이벤트 녹화</td><td>mp4, 감지 직전 2초 포함, 등록된 사람만 찍힌 영상은 자동 삭제</td><td><span class="tag ok">완료</span></td></tr>
+    <tr><td>연구시간 기록</td><td>얼굴 인식으로 시작, 몸이 보이면 유지, 5분 부재 시 종료, 1분 미만 제외</td><td><span class="tag ok">완료</span></td></tr>
+    <tr><td>웹 대시보드</td><td>실시간 영상, 현재 인원, 연구시간 표(오늘·7일), 이벤트 목록</td><td><span class="tag ok">완료</span></td></tr>
+    <tr><td>텔레그램</td><td>연구 시작·종료, 매일 22:00 요약, 미등록 경고</td><td><span class="tag ok">연결됨</span></td></tr>
+    <tr><td>자동 실행</td><td>부팅 시 시작, 오류 시 5초 후 재시작</td><td><span class="tag ok">완료</span></td></tr>
+    <tr><td>실제 얼굴 등록·인식 검증</td><td>샘플 사진으로만 검증함 (동일인 0.78, 좌우반전 0.76)</td><td><span class="tag todo">남음</span></td></tr>
+    <tr><td>최적화 전후 비교</td><td>움직임 게이트 ON/OFF 시 CPU·FPS 비교</td><td><span class="tag todo">남음</span></td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>측정 결과</h2>
+  <div class="tbl"><table>
+    <tr><th>항목</th><th>값</th><th>환경</th></tr>
+    <tr><td>가위바위보 DenseNet 추론</td><td>~9 ms / ~14 FPS</td><td>RP5, 64×64 입력</td></tr>
+    <tr><td>사람 검출 (SSD-MobileNet INT8)</td><td>~19 ms</td><td>RP5, 300×300, 4 스레드</td></tr>
+    <tr><td>보안카메라 전체</td><td>~15 FPS</td><td>RP5, 640×480 (웹캠 상한)</td></tr>
+    <tr><td>얼굴 인식 유사도</td><td>동일인 0.78 · 좌우반전 0.76</td><td>PC(WSL) 샘플 사진 시험, 임계값 0.363</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">6</span>문제와 해결</h2>
+  <div class="tbl"><table>
+    <tr><th>문제</th><th>원인</th><th>해결</th></tr>
+    <tr><td>SD카드 쓰기 오류</td><td>부트 파티션이 사용 중</td><td>디스크 초기화 후 재굽기, 1GB 쓰기·검증 테스트</td></tr>
+    <tr><td>USB LAN이 CD-ROM으로만 보임</td><td>드라이버 미설치</td><td>어댑터 내장 Realtek 드라이버 설치</td></tr>
+    <tr><td>Pi가 IP를 못 받음 (반복)</td><td>랜선 재연결 시 Windows ICS가 멈춤</td><td>ICS 재활성화 → 새 IP 탐색, SSH 설정 갱신</td></tr>
+    <tr><td>tflite 설치 불가</td><td>Pi OS 기본 Python 3.13용 패키지 없음</td><td>pyenv로 Python 3.11 별도 설치</td></tr>
+    <tr><td>tflite가 깨짐</td><td>최신 opencv가 numpy 2를 설치</td><td>numpy 1.26.4 + opencv&lt;4.12를 한 번에 설치</td></tr>
+    <tr><td>EfficientDet 사용 불가</td><td>NMS 없이 후보 19,206개 원시 출력</td><td>후처리 내장 SSD-MobileNet으로 교체</td></tr>
+    <tr><td>화면에 한글 이름이 깨짐</td><td>OpenCV 기본 글꼴은 영문 전용, 폰트 설치에 sudo 필요</td><td>Pillow + 나눔폰트를 프로젝트 폴더에 내려받아 사용</td></tr>
+    <tr><td>알림 폭탄</td><td>앉아 있는 동안 1분마다 "확인" 알림</td><td>등록된 사람은 시작·종료 때만 알림</td></tr>
+    <tr><td>저장 공간 부족 우려</td><td>하루 종일 연속 녹화</td><td>등록된 사람만 찍힌 이벤트는 영상·스냅샷 삭제</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span>배운 점</h2>
+  <div class="lesson"><b>온디바이스 AI의 첫 관문은 모델이 아니라 실행 환경</b><span class="sub">Python·numpy 버전 하나로 전체가 멈춥니다. "이 기기에서 돌아가는가"를 먼저 확인해야 합니다.</span></div>
+  <div class="lesson"><b>모델은 정확도만이 아니라 입출력 형식까지 보고 고른다</b><span class="sub">후처리가 빠진 모델은 엣지에서 추가 비용이 됩니다.</span></div>
+  <div class="lesson"><b>가장 큰 최적화는 계산을 안 하는 것</b><span class="sub">언제 모델을 돌릴지 정하는 구조 설계가 양자화만큼 효과적입니다. 대가로 정지한 사람을 놓칠 수 있어 주기적 확인으로 보완했습니다.</span></div>
+  <div class="lesson"><b>AI 출력은 서비스의 답이 아니다</b><span class="sub">"누구다"를 "연구시간"으로 바꾸려면 재실·부재 규칙을 직접 설계해야 합니다.</span></div>
+  <div class="lesson"><b>데모와 운영은 다르다</b><span class="sub">저장 공간, 알림 빈도, 네트워크 끊김, 자동 재시작까지가 시스템입니다.</span></div>
+</section>
+
+<section>
+  <h2><span class="n">8</span>남은 일과 한계</h2>
+  <ul>
+    <li><span class="tag todo">남음</span> 실제 얼굴 등록 후 인식 정확도·연구시간 측정 오차 검증</li>
+    <li><span class="tag todo">남음</span> 움직임 게이트 ON/OFF 시 CPU 사용률·FPS 비교</li>
+    <li><span class="tag warn">한계</span> 역광·옆얼굴·마스크에서 인식률 저하</li>
+    <li><span class="tag warn">한계</span> 위조 방지 없음 (사진을 들이대면 속을 수 있음) → 출입 통제용으로 쓰지 않음</li>
+    <li><span class="tag warn">윤리</span> 얼굴 등록은 본인 동의를 받은 사람만, 등록 사진·녹화는 Git에서 제외</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">9</span>실행 방법</h2>
+<pre># Pi에서 설치 (처음 한 번)
+git clone https://github.com/ijunjang1999/rpi5-ondevice-ai.git ~/security_cam
+cd ~/security_cam && bash setup_pi.sh
+
+# 얼굴 등록 → 자동 실행
+.venv/bin/python tools/capture_face.py 이름
+bash tools/install_service.sh
+
+# 텔레그램 (선택)
+.venv/bin/python tools/telegram_setup.py &lt;봇 토큰&gt;
+
+# 대시보드: http://&lt;Pi IP&gt;:8000</pre>
+</section>
+
+<footer>Raspberry Pi 5 온디바이스 AI · 2026.12.15 기준</footer>
+</main>
+</body>
+</html>

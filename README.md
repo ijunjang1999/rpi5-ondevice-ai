@@ -105,6 +105,10 @@ tools/               얼굴 등록 촬영, 텔레그램 설정, 자동 실행 �
 - 위조 방지 기능이 없어서 사진을 들이대도 속을 수 있습니다. 실제 출입 통제용으로는 쓰지 마세요.
 - 얼굴 사진은 **본인 동의를 받은 사람만** 등록하세요. `known/`과 `events/`는 git에서 제외되어 있습니다.
 
+## 문서
+- [`docs/진행정리.html`](docs/진행정리.html): 진행 타임라인, 측정 결과, 문제와 해결, 배운 점
+- [`docs/발표자료.html`](docs/발표자료.html): 3분 발표 슬라이드 (←/→로 넘기기, F는 전체화면)
+
 ## 모델 출처
 - YuNet / SFace: [OpenCV Zoo](https://github.com/opencv/opencv_zoo) (Apache-2.0)
 - SSD-MobileNet v1 (COCO, quantized): [TensorFlow Lite 예제 모델](https://storage.googleapis.com/download.tensorflow.org/models/tflite/coco_ssd_mobilenet_v1_1.0_quant_2018_06_29.zip) (Apache-2.0)

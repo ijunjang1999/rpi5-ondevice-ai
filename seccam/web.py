@@ -105,4 +105,15 @@ def start(state, events, presence=None, host="0.0.0.0", port=8000):
     t = threading.Thread(target=lambda: app.run(host=host, port=port, threaded=True, use_reloader=False),
                          daemon=True)
     t.start()
-    print(f"[web] http://<Pi IP>:{port}  (e.g. http://192.168.137.220:{port})", flush=True)
+    print(f"[web] http://{_local_ip()}:{port}", flush=True)
+
+
+def _local_ip():
+    """IP of the interface used for outbound traffic (no packet is actually sent)."""
+    import socket
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("8.8.8.8", 80))
+            return s.getsockname()[0]
+    except OSError:
+        return "<Pi IP>"
