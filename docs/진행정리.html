@@ -167,12 +167,14 @@
 <section>
   <h2><span class="n">5</span>측정 결과</h2>
   <div class="tbl"><table>
-    <tr><th>모델 / 항목</th><th>파일 크기</th><th>Pi 처리 시간</th><th>입력</th></tr>
+    <tr><th>모델 / 항목</th><th>파일 크기 · MAC</th><th>Pi 처리 시간</th><th>입력</th></tr>
     <tr><td>MOG2 움직임 감지 (AI 모델 아님)</td><td>–</td><td>0.7 ms</td><td>160×120</td></tr>
-    <tr><td>SSD-MobileNet v1 INT8 (사람)</td><td>4.2 MB</td><td>18.8 ms</td><td>300×300</td></tr>
-    <tr><td>YuNet (얼굴 찾기)</td><td>0.23 MB</td><td>36.6 ms</td><td>640×480 전체 화면</td></tr>
-    <tr><td>SFace (얼굴 → 128차원 벡터)</td><td>38.7 MB</td><td>21.7 ms</td><td>112×112 얼굴 조각</td></tr>
-    <tr><td>(참고) 가위바위보 DenseNet</td><td>27.9 MB</td><td>6.8 ms</td><td>64×64</td></tr>
+    <tr><td>SSD-MobileNet v1 INT8 (사람)</td><td>4.2 MB · 728 M</td><td>18.8 ms</td><td>300×300</td></tr>
+    <tr><td>YuNet FP32 (얼굴 찾기)</td><td>0.23 MB · 258 M</td><td>36.6 ms</td><td>640×480 전체 화면</td></tr>
+    <tr><td>YuNet 입력 축소 실험</td><td>13.8 M / 55.7 M</td><td>1.5 / 6.9 ms</td><td>160×120 / 320×240</td></tr>
+    <tr><td>SFace FP32 (얼굴 → 128차원 벡터)</td><td>38.7 MB · 574 M</td><td>21.7 ms</td><td>112×112 얼굴 조각</td></tr>
+    <tr><td>(참고) 가위바위보 DenseNet</td><td>27.9 MB · 231 M</td><td>6.8 ms</td><td>64×64</td></tr>
+    <tr><td>실제 얼굴 등록 (사진 2장)</td><td colspan="2">0.24 초 · 두 사진 유사도 0.616 (같은 사람 판정)</td><td>증명사진 + 웹캠 화면</td></tr>
     <tr><td>얼굴 등록 (사진 5장)</td><td colspan="2">0.3 초 · 재학습 없음 · 동일인 유사도 0.79 (기준 0.363)</td><td>샘플 얼굴 사진</td></tr>
     <tr><td>사람 있을 때 / 없을 때</td><td colspan="2">≈ 78 ms / 0.7 ms (프레임당, 약 100배)</td><td>단계별 시간 합</td></tr>
     <tr><td>보안카메라 전체</td><td colspan="2">~15 FPS (웹캠 상한)</td><td>640×480</td></tr>
@@ -197,7 +199,7 @@
 
 <section>
   <h2><span class="n">7</span>배운 점</h2>
-  <div class="lesson"><b>모델 크기 ≠ 속도, 입력 크기가 속도를 정한다</b><span class="sub">가장 작은 YuNet(0.23 MB)이 화면 전체를 봐서 가장 느렸고(36.6 ms), 가장 큰 SFace(38.7 MB)는 얼굴 조각만 봐서 더 빨랐습니다(21.7 ms).</span></div>
+  <div class="lesson"><b>크기도, MAC도 속도를 다 말해 주진 않는다</b><span class="sub">같은 YuNet에서 입력만 키우면(160×120 → 320×240 → 640×480) MAC 13.8 → 55.7 → 258 M, 시간 1.5 → 6.9 → 36.2 ms로 MAC이 속도를 잘 설명합니다. 하지만 모델끼리는 초당 처리 MAC이 SSD-INT8 38.7 G/s, YuNet 7.1 G/s로 5배 넘게 달라, 구조·INT8 여부·실행 방식이 효율을 좌우합니다(YuNet 원인은 메모리 병목으로 추정).</span></div>
   <div class="lesson"><b>얼굴 "학습"은 필요 없었다</b><span class="sub">사전학습 모델이 얼굴을 숫자 128개로 바꿔 주므로, 사진 5장 등록에 0.3초면 됩니다. 사람을 추가해도 재학습이 없습니다. 대신 우리 환경에 맞춰 모델을 개선할 수는 없습니다.</span></div>
   <div class="lesson"><b>어려운 건 인식이 아니라 정의였다</b><span class="sub">AI는 "누구다"까지 알려 주지만, 고개를 숙이거나 잠깐 자리를 비울 때를 어떻게 셀지는 사람이 정해야 했습니다. 무엇을 셀지 정하는 게 핵심이었습니다.</span></div>
   <div class="lesson"><b>AI와 함께 만들면, 내 일은 확인과 결정</b><span class="sub">코드는 AI 도구의 도움을 많이 받았지만, PC에서 되던 것이 실제 기기에서는 막히거나 맞지 않았습니다. "돌아간다"와 "맞다"를 구분하고 실제 기기에서 확인하는 게 사람의 몫이었습니다.</span></div>

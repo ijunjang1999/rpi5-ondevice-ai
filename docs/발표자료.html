@@ -86,6 +86,18 @@
   .bign .lbl { font-size: 20px; font-weight: 800; color: var(--sub); }
   .bign p { font-size: 22px; color: var(--sub); line-height: 1.5; }
 
+  .two-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .panel { border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
+  .ph { font-size: 19px; font-weight: 800; color: var(--sub); margin-bottom: 12px; }
+  .cmp3 { display: grid; grid-template-columns: 120px 1fr 150px; gap: 9px 12px; align-items: center; }
+  .cmp3 .k { font-size: 19px; font-weight: 700; }
+  .cmp3 .v { font-size: 18px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .cmp3 .track { height: 24px; background: #f1f3f6; border-radius: 6px; overflow: hidden; }
+  .cmp3 .fill { height: 100%; background: var(--accent); border-radius: 6px; }
+  .cmp3 .fill.g { background: var(--ok); } .cmp3 .fill.w { background: var(--warm); }
+  .pc { font-size: 19px; line-height: 1.5; margin-top: 14px; padding: 10px 14px; border-radius: 10px; }
+  .pc.ok { background: var(--accent-soft); } .pc.warn { background: var(--warm-soft); }
+
   /* speaker notes */
   #notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 42vh; overflow: auto; background: rgba(18,21,27,.94); color: #f1f3f7;
            font: 20px/1.7 var(--font); padding: 18px 28px 56px; display: none; word-break: keep-all; }
@@ -128,32 +140,46 @@
   <div class="foot"><span>Raspberry Pi 5 온디바이스 AI</span><span>2 / 7</span></div>
 </section>
 
-<section class="slide" data-note="사용한 모델입니다. 직접 학습시킨 모델은 없고, 공개된 사전학습 모델 세 개를 단계별로 이어 붙였습니다. 사람을 찾는 SSD-MobileNet은 4.2메가, 얼굴을 찾는 YuNet은 0.2메가, 얼굴을 숫자로 바꾸는 SFace는 38.7메가입니다. 오른쪽은 라즈베리파이에서 한 번 돌리는 데 걸린 시간을 제가 직접 잰 값입니다. 참고로 수업 실습의 가위바위보 모델도 같이 재 봤습니다.">
+<section class="slide" data-note="사용한 모델입니다. 직접 학습시킨 모델은 없고, 공개된 사전학습 모델 세 개를 단계별로 이어 붙였습니다. 표에는 파일 크기와 함께, 실제 입력 크기에서 곱셈-덧셈을 몇 번 하는지인 MAC과, 라즈베리파이에서 제가 직접 잰 처리 시간을 넣었습니다. 참고로 수업 실습의 가위바위보 모델도 같이 재 봤습니다.">
   <div class="kicker">사용한 모델 (모두 사전학습 · Pi 5에서 직접 측정)</div>
   <h2>모델 3개를 <span class="hl">단계별로 연결</span></h2>
   <table class="mt">
-    <tr><th>단계</th><th>모델</th><th style="text-align:right">파일 크기</th><th style="text-align:right">Pi 처리 시간</th></tr>
-    <tr><td>① 움직임</td><td>MOG2 <small>배경 차분 (AI 모델 아님)</small></td><td class="r">–</td><td class="r">0.7 ms</td></tr>
-    <tr><td>② 사람 찾기</td><td>SSD-MobileNet v1 <small>INT8 · 입력 300×300</small></td><td class="r">4.2 MB</td><td class="r">18.8 ms</td></tr>
-    <tr><td>③ 얼굴 찾기</td><td>YuNet <small>입력 = 화면 전체 640×480</small></td><td class="r">0.23 MB</td><td class="r">36.6 ms</td></tr>
-    <tr><td>④ 얼굴 → 숫자</td><td>SFace <small>입력 = 얼굴 조각 112×112</small></td><td class="r">38.7 MB</td><td class="r">21.7 ms</td></tr>
-    <tr class="ref"><td>(참고) 실습</td><td>가위바위보 DenseNet <small>입력 64×64</small></td><td class="r">27.9 MB</td><td class="r">6.8 ms</td></tr>
+    <tr><th>단계</th><th>모델</th><th style="text-align:right">파일 크기</th><th style="text-align:right">계산량 (MAC)</th><th style="text-align:right">Pi 처리 시간</th></tr>
+    <tr><td>① 움직임</td><td>MOG2 <small>배경 차분 (AI 모델 아님)</small></td><td class="r">–</td><td class="r">–</td><td class="r">0.7 ms</td></tr>
+    <tr><td>② 사람 찾기</td><td>SSD-MobileNet v1 <small>INT8 · 입력 300×300</small></td><td class="r">4.2 MB</td><td class="r">728 M</td><td class="r">18.8 ms</td></tr>
+    <tr><td>③ 얼굴 찾기</td><td>YuNet <small>FP32 · 입력 = 화면 전체 640×480</small></td><td class="r">0.23 MB</td><td class="r">258 M</td><td class="r">36.6 ms</td></tr>
+    <tr><td>④ 얼굴 → 숫자</td><td>SFace <small>FP32 · 입력 = 얼굴 조각 112×112</small></td><td class="r">38.7 MB</td><td class="r">574 M</td><td class="r">21.7 ms</td></tr>
+    <tr class="ref"><td>(참고) 실습</td><td>가위바위보 DenseNet <small>FP32 · 입력 64×64</small></td><td class="r">27.9 MB</td><td class="r">231 M</td><td class="r">6.8 ms</td></tr>
   </table>
-  <div class="foot"><span>처리 시간 = 30회 측정 중앙값 · Raspberry Pi 5 (4 코어)</span><span>3 / 7</span></div>
+  <div class="foot"><span>MAC = 모델 파일의 Conv/FC 레이어에서 계산 · 시간 = 30회 중앙값 · Pi 5 (4 코어)</span><span>3 / 7</span></div>
 </section>
 
-<section class="slide" data-note="첫 번째로 배운 건, 모델 크기가 속도를 정하지 않는다는 점입니다. 저는 당연히 큰 모델이 느릴 거라고 생각했습니다. 그런데 가장 작은 0.2메가짜리 YuNet이 가장 느렸고, 가장 큰 38메가짜리 SFace는 그보다 빨랐습니다. 이유는 입력 크기였습니다. YuNet은 화면 전체를 보고, SFace는 잘라낸 얼굴 조각만 봅니다. 실습의 가위바위보 모델도 28메가로 크지만 64 곱하기 64짜리 작은 그림만 봐서 7밀리초밖에 안 걸렸습니다. 엣지에서는 모델 크기는 저장 공간과 메모리 문제이고, 속도는 얼마나 큰 입력을 보느냐의 문제라는 걸 배웠습니다.">
-  <div class="kicker">배운 점 1</div>
-  <h2>모델 크기 ≠ 속도. <span class="hl">입력 크기</span>가 속도를 정한다</h2>
-  <div class="cmp" style="grid-template-columns: 200px 1fr 110px 1fr 110px;">
-    <div></div><div class="legend" style="margin:0">파일 크기</div><div></div><div class="legend" style="margin:0">처리 시간</div><div></div>
-    <div class="k">YuNet</div><div class="track"><div class="fill s" style="width:1.5%"></div></div><div class="v">0.23 MB</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="v">36.6 ms</div>
-    <div class="k">SFace</div><div class="track"><div class="fill s" style="width:100%"></div></div><div class="v">38.7 MB</div><div class="track"><div class="fill" style="width:59%"></div></div><div class="v">21.7 ms</div>
-    <div class="k">SSD-MobileNet</div><div class="track"><div class="fill s" style="width:11%"></div></div><div class="v">4.2 MB</div><div class="track"><div class="fill" style="width:51%"></div></div><div class="v">18.8 ms</div>
-    <div class="k">DenseNet (실습)</div><div class="track"><div class="fill s" style="width:72%"></div></div><div class="v">27.9 MB</div><div class="track"><div class="fill" style="width:19%"></div></div><div class="v">6.8 ms</div>
+<section class="slide" data-note="첫 번째로 배운 건 속도를 무엇으로 예측할 수 있느냐입니다. 처음엔 큰 모델이 느릴 거라 생각했는데, 가장 작은 YuNet이 가장 느렸습니다. 그래서 곱셈-덧셈 횟수인 MAC으로 따져 봤습니다. 왼쪽은 같은 YuNet에 입력 크기만 바꾼 결과입니다. 화소가 4배 늘 때마다 MAC도 약 4.6배, 시간도 약 5배 늘어서, 같은 모델 안에서는 MAC이 속도를 잘 설명합니다. 그런데 오른쪽처럼 모델끼리 비교하면 다릅니다. 1초에 처리하는 MAC이 SSD는 약 39기가인데 YuNet은 7기가로, 5배 넘게 차이가 납니다. YuNet은 아주 얇은 구조에 큰 화면을 다뤄서 계산보다 메모리 이동이 병목인 것으로 보이고, 정수 8비트로 도는 SSD와 실행 방식도 다릅니다. 결국 모델 크기도, MAC도 속도를 다 말해 주지 않고, 실제 기기에서 재 봐야 한다는 걸 배웠습니다.">
+  <div class="kicker">배운 점 1 · MAC으로 따져 보기</div>
+  <h2>크기도, MAC도 <span class="hl">속도를 다 말해 주진 않는다</span></h2>
+  <div class="two-panel">
+    <div class="panel">
+      <div class="ph">같은 모델(YuNet), 입력만 바꾸면</div>
+      <div class="cmp3">
+        <div class="k">160×120</div><div class="track"><div class="fill" style="width:4%"></div></div><div class="v">13.8 M · 1.5 ms</div>
+        <div class="k">320×240</div><div class="track"><div class="fill" style="width:19%"></div></div><div class="v">55.7 M · 6.9 ms</div>
+        <div class="k">640×480</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="v">258 M · 36.2 ms</div>
+      </div>
+      <p class="pc ok">화소 ×4 → MAC ×4.6 → 시간 ×5<br><b>MAC이 속도를 잘 설명</b></p>
+    </div>
+    <div class="panel">
+      <div class="ph">모델끼리 비교하면 (1초에 처리한 MAC)</div>
+      <div class="cmp3">
+        <div class="k">SSD (INT8)</div><div class="track"><div class="fill g" style="width:100%"></div></div><div class="v">38.7 G/s</div>
+        <div class="k">DenseNet</div><div class="track"><div class="fill g" style="width:88%"></div></div><div class="v">34.0 G/s</div>
+        <div class="k">SFace</div><div class="track"><div class="fill g" style="width:68%"></div></div><div class="v">26.5 G/s</div>
+        <div class="k">YuNet</div><div class="track"><div class="fill w" style="width:18%"></div></div><div class="v">7.1 G/s</div>
+      </div>
+      <p class="pc warn">같은 계산도 효율이 5배 차이<br><b>구조 · INT8 여부 · 실행 방식</b>이 좌우</p>
+    </div>
   </div>
-  <p class="quote">가장 작은 모델이 가장 느렸다 — 화면 전체(640×480)를 보기 때문</p>
-  <div class="foot"><span>크기 → 저장 공간·메모리 문제 / 입력 크기 → 속도 문제</span><span>4 / 7</span></div>
+  <p class="quote" style="margin-top:22px">예측은 MAC으로, 결론은 실제 기기에서 재 보고</p>
+  <div class="foot"><span>YuNet 효율 저하 원인은 추정 (얇은 채널 + 큰 특징맵 → 메모리 병목, FP32 · OpenCV 실행)</span><span>4 / 7</span></div>
 </section>
 
 <section class="slide" data-note="두 번째는 학습 시간에 대한 겁니다. 처음엔 제 얼굴을 인식시키려면 사진을 모아서 모델을 다시 학습시켜야 한다고 생각했습니다. 그런데 실제로는 학습이 전혀 필요 없었습니다. 이미 수많은 얼굴로 학습된 모델이 사진을 숫자 128개로 바꿔 주고, 저는 그 숫자만 저장해 두었다가 비교합니다. 그래서 사진 5장을 등록하는 데 0.3초면 끝나고, 사람을 새로 추가해도 다시 학습할 필요가 없습니다. 대신 조명이 특이한 우리 연구실에 맞춰 모델을 더 좋게 만들 수는 없다는 한계가 있습니다.">
