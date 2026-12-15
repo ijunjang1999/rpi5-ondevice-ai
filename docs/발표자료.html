@@ -94,6 +94,7 @@
   .ai .v { font-size: 17px; font-weight: 800; text-align: right; }
   .ai .t { font-size: 15px; color: var(--sub); text-align: right; }
   .ai .h { font-size: 14px; color: var(--sub); font-weight: 700; }
+  .cmpt td { font-size: 18px; padding: 5px 8px; } .cmpt th { font-size: 15px; padding: 0 8px 5px; }
   .stack { display: flex; flex-direction: column; gap: 14px; }
 
   /* speaker notes */
@@ -168,10 +169,10 @@
   <h2>가중치 수와 MAC으로 <span class="hl">예상해 보면</span></h2>
   <table class="mt">
     <tr><th>모델</th><th>가중치 수</th><th>정밀도 (가중치 1개)</th><th>실제 입력</th><th>MAC (1회 추론)</th></tr>
-    <tr><td>SSD-MobileNet <small>사람 찾기</small></td><td>4.10 M</td><td>INT8 (1 B)</td><td>300×300</td><td>728 M</td></tr>
-    <tr><td>YuNet <small>얼굴 찾기</small></td><td>0.053 M</td><td>FP32 (4 B)</td><td>640×480</td><td>258 M</td></tr>
-    <tr><td>SFace <small>얼굴 → 벡터</small></td><td>9.67 M</td><td>FP32 (4 B)</td><td>112×112</td><td>574 M</td></tr>
-    <tr class="ref"><td>DenseNet <small>(참고) 수업 실습</small></td><td>6.88 M</td><td>FP32 (4 B)</td><td>64×64</td><td>231 M</td></tr>
+    <tr><td>SSD-MobileNet <small>사람 찾기</small></td><td>4.10 M</td><td>INT8 (1 Byte)</td><td>300×300</td><td>728 M</td></tr>
+    <tr><td>YuNet <small>얼굴 찾기</small></td><td>0.053 M</td><td>FP32 (4 Byte)</td><td>640×480</td><td>258 M</td></tr>
+    <tr><td>SFace <small>얼굴 → 벡터</small></td><td>9.67 M</td><td>FP32 (4 Byte)</td><td>112×112</td><td>574 M</td></tr>
+    <tr class="ref"><td>DenseNet <small>(참고) 수업 실습</small></td><td>6.88 M</td><td>FP32 (4 Byte)</td><td>64×64</td><td>231 M</td></tr>
   </table>
   <div class="formula">
     <span class="f">Conv 1층 MAC</span><span><code>H<sub>out</sub> × W<sub>out</sub> × C<sub>out</sub> × K × K × C<sub>in</sub></code></span>
@@ -203,27 +204,29 @@
 </section>
 
 <!-- 6 -->
-<section class="slide" data-note="왜 이런 차이가 났는지 분석했습니다. 첫째, YuNet은 가중치가 5만 개뿐인 아주 얇은 모델이라 채널 수가 대부분 16개 정도입니다. 그런데 640 곱하기 480 화면 전체를 그대로 다루니 중간 결과인 특징맵은 1,180만 개로 네 모델 중 가장 큽니다. 계산 한 번당 메모리에서 읽고 쓰는 데이터 양을 보면, 특징맵 값 하나에 계산이 22번뿐이라 다른 모델의 5분의 1에서 20분의 1 수준입니다. 그래서 CPU가 계산보다 데이터를 기다리는 데 시간을 쓰는, 메모리 병목 상태로 보입니다. 오른쪽처럼 이 비율이 낮을수록 실제 처리 속도도 낮게 나왔습니다. 둘째, SSD는 가중치를 8비트 정수로 저장해 같은 비율의 SFace보다 1.5배 빨랐습니다. 반대로 같은 YuNet 안에서 입력만 줄이면 시간도 MAC에 비례해서 줄었습니다. 결론적으로, 엣지에서 속도는 계산량만이 아니라 데이터를 얼마나 움직이느냐와 정밀도가 함께 결정한다는 걸 배웠습니다. 감사합니다.">
+<section class="slide" data-note="왜 YuNet만 예상보다 느렸을까요. 먼저 오해하기 쉬운 점은, YuNet이 계산을 많이 해서 느린 게 아니라는 겁니다. 계산 횟수는 2억 5천만 번으로 SSD의 3분의 1밖에 안 됩니다. 차이는 계산할 재료, 즉 데이터의 양입니다. 신경망은 층마다 중간 결과를 메모리에 썼다가 다음 층에서 다시 읽습니다. SSD는 이미지를 300 곱하기 300으로 줄여서 넣고, 층이 두꺼워서 가져온 데이터 하나로 계산을 100번 정도 합니다. YuNet은 640 곱하기 480 화면을 그대로 넣는데 층이 16채널로 아주 얇아서, 데이터를 가져와도 계산은 20번 정도만 하고 바로 다음 데이터를 가져와야 합니다. 그래서 CPU가 계산보다 메모리에서 데이터를 기다리는 시간이 길어진 것으로 봅니다. 요리로 치면 요리 횟수는 적은데 창고에서 재료를 계속 날라야 하는 상황입니다. 실제로 YuNet 입력을 줄이면 옮길 데이터도 같이 줄어서 1.5밀리초까지 빨라졌습니다. 또 SSD는 숫자를 1바이트 정수로 저장해서, 4바이트 실수를 쓰는 SFace보다 같은 계산을 1.5배 빨리 했습니다. 정리하면, 엣지 기기의 속도는 계산 횟수만이 아니라 옮기는 데이터 양과 숫자 형식이 같이 정한다는 걸 배웠습니다. 감사합니다.">
   <div class="kicker">5 · 왜 달랐나</div>
-  <h2>계산은 적은데, <span class="hl">데이터 이동이 많았다</span></h2>
+  <h2>계산은 적었다. <span class="hl">옮길 데이터가 많았다</span></h2>
   <div class="why">
     <div class="card">
-      <h3>계산 1번당 다루는 데이터 (MAC ÷ 특징맵 크기)</h3>
-      <div class="ai">
-        <span class="h">모델</span><span></span><span class="h" style="text-align:right">비율</span><span class="h" style="text-align:right">실제 효율</span>
-        <span class="k">DenseNet</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">411</span><span class="t">34.0 G/s</span>
-        <span class="k">SFace</span><div class="track"><div class="fill" style="width:28%"></div></div><span class="v">114</span><span class="t">26.5 G/s</span>
-        <span class="k">SSD (INT8)</span><div class="track"><div class="fill" style="width:25%"></div></div><span class="v">103</span><span class="t">38.7 G/s</span>
-        <span class="k">YuNet</span><div class="track"><div class="fill bad" style="width:5.3%"></div></div><span class="v" style="color:var(--warm)">22</span><span class="t" style="color:var(--warm)">7.1 G/s</span>
-      </div>
-      <p style="margin-top:10px">YuNet: 가중치 5만 개 · 채널 대부분 <b>16개</b>인데 <b>640×480 전체</b>를 다룸 → 특징맵 <b>11.8 M</b>(최대) → <b>메모리 병목</b>으로 추정</p>
+      <h3>SSD vs YuNet</h3>
+      <table class="mt cmpt">
+        <tr><th></th><th>SSD</th><th>YuNet</th></tr>
+        <tr><td>계산 횟수 (MAC)</td><td>728 M</td><td><b class="hl">258 M</b> (⅓)</td></tr>
+        <tr><td>넣는 이미지</td><td>300×300</td><td class="em">640×480</td></tr>
+        <tr><td>층 두께 (채널)</td><td>192</td><td class="em">16</td></tr>
+        <tr><td>중간 데이터 양</td><td>7.1 M개</td><td class="em">11.8 M개</td></tr>
+        <tr><td>데이터 1개당 계산</td><td>약 100번</td><td class="em">약 20번</td></tr>
+        <tr><td>실제 시간</td><td>18.8 ms</td><td class="em">36.6 ms</td></tr>
+      </table>
+      <p style="margin-top:10px">YuNet은 <b>얇고 넓다</b> → 조금 계산하고 바로 다음 데이터를 가지러 감 → CPU가 <b>메모리를 기다림</b> (추정)</p>
     </div>
     <div class="stack">
-      <div class="card"><h3>② 정밀도: INT8이 빠르다</h3><p>SSD와 SFace는 비율이 비슷(103 vs 114)한데 SSD가 <b>1.5배</b> 효율적 → INT8(1 B)·TFLite vs FP32(4 B)·OpenCV</p></div>
-      <div class="card"><h3>③ 같은 모델 안에선 MAC이 맞다</h3><p>YuNet 입력 160×120 → 320×240 → 640×480<br>MAC 13.8 → 55.7 → 258 M · 시간 <b>1.5 → 6.9 → 36.2 ms</b></p></div>
+      <div class="card"><h3>근거: 이미지를 줄이면 바로 빨라짐</h3><p>YuNet 입력 160×120 → 320×240 → 640×480<br>시간 <b>1.5 → 6.9 → 36.2 ms</b> (MAC과 같이 늘어남)</p></div>
+      <div class="card"><h3>+ 숫자 형식: 작을수록 빠름</h3><p>SSD는 숫자 1개 = <b>1 Byte</b> (INT8)<br>SFace는 숫자 1개 = <b>4 Byte</b> (FP32)<br>→ SSD가 같은 계산을 <b>1.5배</b> 빨리 함</p></div>
     </div>
   </div>
-  <p class="quote" style="margin-top:18px">엣지 속도 = 계산량 × <span class="hl">데이터 이동</span> × <span class="hl">정밀도</span> — MAC으로 예상하고, 기기에서 확인</p>
+  <p class="quote" style="margin-top:16px">엣지 속도 = 계산 횟수 + <span class="hl">옮기는 데이터 양</span> + <span class="hl">숫자 형식</span></p>
   <div class="foot"><span>github.com/ijunjang1999/rpi5-ondevice-ai</span><span>6 / 6 · 감사합니다</span></div>
 </section>
 
