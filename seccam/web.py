@@ -80,6 +80,8 @@ def start(state, events, presence=None, host="0.0.0.0", port=8000):
                     if state.seq == last:
                         continue
                     last, jpg = state.seq, state.jpeg
+                if jpg is None:  # no frame yet (service just started)
+                    continue
                 yield b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + jpg + b"\r\n"
                 time.sleep(0.03)
         return Response(gen(), mimetype="multipart/x-mixed-replace; boundary=frame")

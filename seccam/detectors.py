@@ -213,11 +213,18 @@ class FaceID:
     def __call__(self, frame):
         """Returns list of (box(x,y,w,h), name_or_None, score). Small faces get name '?'."""
         out = []
-        for face in self.detect(frame):
+        t0 = time.perf_counter()
+        found = self.detect(frame)
+        self.t_det = (time.perf_counter() - t0) * 1000   # YuNet ms (for the on-screen timing bar)
+        self.t_emb = []                                   # SFace ms per face
+        for face in found:
             x, y, w, h = face[:4].astype(int)
             if min(w, h) < self.min_px:
                 out.append(((x, y, w, h), "?", 0.0))
                 continue
-            name, score = self.identify(self.embed(frame, face)) if self.db else (None, 0.0)
+            t0 = time.perf_counter()
+            feat = self.embed(frame, face)
+            self.t_emb.append((time.perf_counter() - t0) * 1000)
+            name, score = self.identify(feat) if self.db else (None, 0.0)
             out.append(((x, y, w, h), name, score))
         return out

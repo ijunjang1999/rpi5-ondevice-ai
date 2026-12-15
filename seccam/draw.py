@@ -74,6 +74,14 @@ def annotate(frame, persons, faces, status):
         cv2.circle(frame, (frame.shape[1] - 60, 12), 6, (0, 0, 255), -1)
         labels.append(("REC", (frame.shape[1] - 48, 2), (0, 0, 255)))
 
+    # measured per-model latency on this Pi (smoothed), bottom bar
+    ms = status.get("ms") or {}
+    if ms:
+        H = frame.shape[0]
+        cv2.rectangle(frame, (0, H - 24), (frame.shape[1], H), (0, 0, 0), -1)
+        parts = [f"{k} {ms[k]:.1f}ms" for k in ("MOG2", "SSD", "YuNet", "SFace") if k in ms]
+        labels.append(("   ".join(parts), (6, H - 22), WHITE))
+
     if FONT is not None and any(not t.isascii() for t, _, _ in labels):
         img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
         d = ImageDraw.Draw(img)

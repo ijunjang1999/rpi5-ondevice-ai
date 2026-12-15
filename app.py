@@ -58,6 +58,10 @@ def main():
     signal.signal(signal.SIGTERM, lambda *_: stop.append(1))
     mc = cfg["motion"]
     fps, t_prev, active_until, last_scan = 0.0, time.time(), 0.0, 0.0
+    ms = {}  # smoothed per-stage latency shown on the video (MOG2 / SSD / YuNet / SFace)
+
+    def _ms(key, v):
+        ms[key] = v if key not in ms else 0.8 * ms[key] + 0.2 * v
     print("[main] running - Ctrl+C to stop", flush=True)
     try:
         while not stop:
@@ -66,16 +70,23 @@ def main():
                 print("[main] no frame from camera", flush=True)
                 continue
             now = time.time()
+            t0 = time.perf_counter()
             moving, _ = motion(frame)
+            _ms("MOG2", (time.perf_counter() - t0) * 1000)
             if moving:
                 active_until = now + mc["active_sec"]
 
             persons, faces = [], []
             if now < active_until or events.ev is not None or now - last_scan >= mc["scan_every_sec"]:
                 last_scan = now
+                t0 = time.perf_counter()
                 persons = person(frame)
+                _ms("SSD", (time.perf_counter() - t0) * 1000)
                 if persons or moving:
                     faces = faceid(frame)
+                    _ms("YuNet", faceid.t_det)
+                    for t in faceid.t_emb:
+                        _ms("SFace", t)
                 if persons or faces:
                     active_until = now + mc["active_sec"]
 
@@ -84,7 +95,8 @@ def main():
             fps = 0.9 * fps + 0.1 * (1.0 / dt) if fps and dt > 0 else (1.0 / dt if dt > 0 else 0.0)
 
             status = {"fps": fps, "motion": moving, "rec": events.recording, "persons": len(persons),
-                      "faces": [{"name": n, "score": round(s, 2)} for _, n, s in faces if n != "?"]}
+                      "faces": [{"name": n, "score": round(s, 2)} for _, n, s in faces if n != "?"],
+                      "ms": {k: round(v, 1) for k, v in ms.items()}}
             draw.annotate(frame, persons, faces, status)
             events.update(frame, persons, faces, now, fps)
             if presence is not None:
