@@ -21,18 +21,38 @@ class Camera:
     """Reads frames on a background thread so processing always gets the newest one."""
 
     def __init__(self, index=0, width=640, height=480, fps=30):
-        backend = cv2.CAP_V4L2 if sys.platform.startswith("linux") else cv2.CAP_ANY
-        self.cap = cv2.VideoCapture(index, backend)
-        self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
-        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
-        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
-        self.cap.set(cv2.CAP_PROP_FPS, fps)
-        if not self.cap.isOpened():
+        self.index, self.size, self.fps = index, (width, height), fps
+        self.cap = self._open()
+        if self.cap is None:
             raise RuntimeError(f"camera {index} could not be opened (check /dev/video*)")
         self._frame, self._seq, self._last = None, 0, 0
         self._cond = threading.Condition()
         self._running = True
         threading.Thread(target=self._loop, daemon=True).start()
+
+    def _try(self, index):
+        backend = cv2.CAP_V4L2 if sys.platform.startswith("linux") else cv2.CAP_ANY
+        cap = cv2.VideoCapture(index, backend)
+        cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, self.size[0])
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.size[1])
+        cap.set(cv2.CAP_PROP_FPS, self.fps)
+        if cap.isOpened() and cap.read()[0]:
+            return cap
+        cap.release()
+        return None
+
+    def _open(self):
+        """Configured index first; if the USB webcam re-enumerated (video0 -> video1 ...), scan."""
+        for i in [self.index] + [i for i in range(10) if i != self.index]:
+            if sys.platform.startswith("linux") and not Path(f"/dev/video{i}").exists():
+                continue
+            cap = self._try(i)
+            if cap is not None:
+                if i != self.index:
+                    print(f"[camera] using /dev/video{i}", flush=True)
+                return cap
+        return None
 
     def _loop(self):
         fails = 0
@@ -40,9 +60,18 @@ class Camera:
             ok, f = self.cap.read()
             if not ok:
                 fails += 1
-                if fails > 50:
-                    print("[camera] read keeps failing", flush=True)
+                if fails > 50:  # ~1 s of failures: webcam unplugged or re-enumerated -> reopen
+                    print("[camera] read keeps failing, reopening", flush=True)
                     fails = 0
+                    self.cap.release()
+                    cap = None
+                    while self._running and cap is None:
+                        cap = self._open()
+                        if cap is None:
+                            time.sleep(1)
+                    if cap is not None:
+                        self.cap = cap
+                        print("[camera] reopened", flush=True)
                 time.sleep(0.02)
                 continue
             fails = 0
